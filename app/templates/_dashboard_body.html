@@ -1,0 +1,7 @@
+<div id="dashboard-body"
+     hx-get="/partials/dashboard?account_id={{ account.id }}"
+     hx-trigger="every 10s"
+     hx-swap="outerHTML">
+  {% include "_summary_cards.html" %}
+  {% include "_positions.html" %}
+</div>

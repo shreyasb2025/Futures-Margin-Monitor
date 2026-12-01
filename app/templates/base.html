@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Margin Monitor{% endblock %} · Margin Monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4" crossorigin="anonymous"></script>
+</head>
+<body>
+  {% if user %}
+  <nav class="topnav">
+    <span class="brand">Margin Monitor</span>
+    {% set path = request.url.path %}
+    <a href="/" class="{{ 'active' if path == '/' }}">Dashboard</a>
+    <a href="/trades" class="{{ 'active' if path.startswith('/trades') }}">Trades</a>
+    <a href="/prices" class="{{ 'active' if path.startswith('/prices') }}">Prices</a>
+    <span class="spacer"></span>
+    <span class="who">{{ user.username }} <span class="role">{{ user.role.replace('_', ' ') }}</span></span>
+    <form method="post" action="/logout" class="inline">
+      <button type="submit" class="link">Logout</button>
+    </form>
+  </nav>
+  {% endif %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Synthetic demo data only. Not affiliated with any exchange.</footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #1d2430;
+  --muted: #6b7380;
+  --border: #dfe3e8;
+  --accent: #2357c6;
+  --profit: #127a3a;
+  --loss: #c22727;
+  --nav: #18202d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+main { max-width: 1200px; margin: 0 auto; padding: 20px 24px 40px; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 16px; }
+
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 16px; margin: 24px 0 10px; }
+
+.topnav {
+  display: flex; align-items: center; gap: 18px;
+  background: var(--nav); color: #fff; padding: 10px 24px;
+}
+.topnav a { color: #c8d1e0; text-decoration: none; padding: 4px 2px; }
+.topnav a.active, .topnav a:hover { color: #fff; border-bottom: 2px solid #6ea0ff; }
+.topnav .brand { font-weight: 700; margin-right: 12px; }
+.topnav .spacer { flex: 1; }
+.topnav .who { color: #fff; }
+.topnav .role {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+  background: #2d3a50; padding: 2px 6px; border-radius: 4px; margin-left: 6px;
+}
+
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.account-picker select { margin-left: 6px; }
+
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+.card .value { font-size: 20px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.card .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.profit { color: var(--profit); }
+.loss { color: var(--loss); }
+.muted { color: var(--muted); }
+
+table.grid { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); }
+table.grid th, table.grid td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+table.grid th { background: #eef1f5; font-size: 12px; color: var(--muted); font-weight: 600; }
+table.grid td.num, table.grid th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.grid tbody tr:hover { background: #f9fafc; }
+
+.badge { font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
+.badge.long { background: #e2f4e8; color: var(--profit); }
+.badge.short { background: #fbe4e4; color: var(--loss); }
+
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 4px 16px 14px; margin-top: 20px; }
+.trade-form { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.trade-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.trade-form button { margin-top: 18px; }
+
+.table-head { display: flex; align-items: center; justify-content: space-between; }
+.filter select { margin-left: 6px; }
+
+input, select { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.price-form input { width: 110px; text-align: right; }
+.price-form { display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
+
+button {
+  font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+button.secondary { background: #fff; color: var(--accent); }
+button.link { background: none; border: none; color: #c8d1e0; padding: 0; }
+button.link:hover { color: #fff; text-decoration: underline; }
+form.inline { display: inline; margin: 0; }
+
+.error { color: var(--loss); font-size: 12px; }
+.success { color: var(--profit); font-size: 12px; }
+
+.login-box {
+  max-width: 340px; margin: 80px auto; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; padding: 24px;
+}
+.login-box form { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.login-box label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Trades{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Trades · {{ account.name }}</h1>
+  {% include "_account_picker.html" %}
+</div>
+{% include "_trades_workspace.html" %}
+{% endblock %}

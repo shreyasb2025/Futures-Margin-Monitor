@@ -1,0 +1,75 @@
+<div id="workspace">
+  {% include "_summary_cards.html" %}
+
+  {% if can_trade %}
+  <section class="panel">
+    <h2>Add trade</h2>
+    <form hx-post="/trades" hx-target="#workspace" hx-swap="outerHTML" class="trade-form" novalidate>
+      <input type="hidden" name="filter_symbol" value="{{ symbol }}">
+      <label>Symbol
+        <select name="symbol">
+          <option value="">Choose…</option>
+          {% for c in contracts %}
+          <option value="{{ c.symbol }}" {{ 'selected' if form.symbol|upper == c.symbol }}>{{ c.symbol }} · {{ c.name }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.symbol %}<span class="error">{{ errors.symbol }}</span>{% endif %}
+      </label>
+      <label>Side
+        <select name="side">
+          <option value="BUY" {{ 'selected' if form.side|upper == 'BUY' }}>BUY</option>
+          <option value="SELL" {{ 'selected' if form.side|upper == 'SELL' }}>SELL</option>
+        </select>
+        {% if errors.side %}<span class="error">{{ errors.side }}</span>{% endif %}
+      </label>
+      <label>Quantity
+        <input type="text" name="quantity" inputmode="numeric" value="{{ form.quantity }}">
+        {% if errors.quantity %}<span class="error">{{ errors.quantity }}</span>{% endif %}
+      </label>
+      <label>Price
+        <input type="text" name="price" inputmode="decimal" value="{{ form.price }}">
+        {% if errors.price %}<span class="error">{{ errors.price }}</span>{% endif %}
+      </label>
+      <button type="submit">Add trade</button>
+    </form>
+    {% if message %}<p class="success" role="status">{{ message }}</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% include "_positions.html" %}
+
+  <div class="table-head">
+    <h2>Trade blotter</h2>
+    <label class="filter">Symbol
+      <select name="symbol"
+              hx-get="/partials/trades?account_id={{ account.id }}"
+              hx-target="#workspace" hx-swap="outerHTML">
+        <option value="">All</option>
+        {% for c in contracts %}
+        <option value="{{ c.symbol }}" {{ 'selected' if symbol == c.symbol }}>{{ c.symbol }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  {% if trades %}
+  <table class="grid" id="trades-table">
+    <thead>
+      <tr><th>#</th><th>Executed</th><th>Symbol</th><th>Side</th><th class="num">Qty</th><th class="num">Price</th></tr>
+    </thead>
+    <tbody>
+      {% for t in trades %}
+      <tr>
+        <td>{{ t.id }}</td>
+        <td>{{ t.executed_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        <td>{{ t.symbol }}</td>
+        <td><span class="badge {{ 'long' if t.side == 'BUY' else 'short' }}">{{ t.side }}</span></td>
+        <td class="num">{{ t.quantity }}</td>
+        <td class="num">{{ t.price|price }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No trades{{ ' for ' ~ symbol if symbol }}.</p>
+  {% endif %}
+</div>

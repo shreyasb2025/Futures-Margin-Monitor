@@ -1,0 +1,11 @@
+{% if accounts %}
+<form method="get" class="account-picker">
+  <label>Account
+    <select name="account_id" onchange="this.form.submit()">
+      {% for a in accounts %}
+      <option value="{{ a.id }}" {{ 'selected' if account and a.id == account.id }}>{{ a.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+</form>
+{% endif %}

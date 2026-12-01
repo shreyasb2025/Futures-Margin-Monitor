@@ -1,0 +1,20 @@
+<tr id="row-{{ c.symbol }}">
+  <td><strong>{{ c.symbol }}</strong></td>
+  <td>{{ c.name }}</td>
+  <td class="num">{{ c.multiplier|price }}</td>
+  <td class="num">{{ c.tick_size|price }}</td>
+  <td class="num">{{ c.initial_margin|money }}</td>
+  <td class="num">{{ c.maintenance_margin|money }}</td>
+  <td class="num">
+    {% if can_edit %}
+    <form hx-post="/prices/{{ c.symbol }}" hx-target="#row-{{ c.symbol }}" hx-swap="outerHTML" class="price-form">
+      <input type="text" name="price" inputmode="decimal" value="{{ value if value is not none and error else c.last_price|price(false) }}" aria-label="{{ c.symbol }} last price">
+      <button type="submit">Save</button>
+      {% if saved %}<span class="success">Saved</span>{% endif %}
+      {% if error %}<span class="error">{{ error }}</span>{% endif %}
+    </form>
+    {% else %}
+    {{ c.last_price|price }}
+    {% endif %}
+  </td>
+</tr>

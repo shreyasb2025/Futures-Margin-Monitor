@@ -1,0 +1,29 @@
+<h2>Positions</h2>
+{% if summary.positions %}
+<table class="grid" id="positions-table">
+  <thead>
+    <tr>
+      <th>Symbol</th><th>Contract</th><th>Side</th><th class="num">Net Qty</th>
+      <th class="num">Avg Entry</th><th class="num">Last</th>
+      <th class="num">Unrealized P&amp;L</th><th class="num">Realized P&amp;L</th><th class="num">Margin Req.</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in summary.positions %}
+    <tr>
+      <td><strong>{{ p.symbol }}</strong></td>
+      <td>{{ p.name }}</td>
+      <td><span class="badge {{ p.side|lower }}">{{ p.side }}</span></td>
+      <td class="num">{{ p.net_quantity }}</td>
+      <td class="num">{{ p.average_entry_price|price }}</td>
+      <td class="num">{{ p.last_price|price }}</td>
+      <td class="num {{ p.unrealized_pnl|pnl_class }}">{{ p.unrealized_pnl|money }}</td>
+      <td class="num {{ p.realized_pnl|pnl_class }}">{{ p.realized_pnl|money }}</td>
+      <td class="num">{{ p.margin_required|money }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No open positions.</p>
+{% endif %}

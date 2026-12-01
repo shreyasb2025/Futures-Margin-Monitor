@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Prices{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Contracts &amp; prices</h1>
+  {% if can_edit %}
+  <form method="post" action="/admin/reset" class="inline"
+        onsubmit="return confirm('Reload seed data? All trades and prices go back to the demo starting state.')">
+    <button type="submit" class="secondary">Reset seed data</button>
+  </form>
+  {% endif %}
+</div>
+{% if not can_edit %}<p class="muted">Prices are read-only for traders.</p>{% endif %}
+<table class="grid" id="prices-table">
+  <thead>
+    <tr>
+      <th>Symbol</th><th>Contract</th><th class="num">Multiplier</th><th class="num">Tick</th>
+      <th class="num">Initial Margin</th><th class="num">Maint. Margin</th><th class="num">Last Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in contracts %}
+      {% set error = none %}{% set saved = false %}{% set value = none %}
+      {% include "_price_row.html" %}
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

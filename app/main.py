@@ -1,12 +1,18 @@
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, status
+from fastapi.responses import RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.database import SessionLocal, init_db
-from app.routers import accounts, auth, contracts
+from app.routers import accounts, auth, contracts, pages
 from app.seed import seed_if_empty
+from app.services.auth import LoginRequired
+
+BASE_DIR = Path(__file__).resolve().parent
 
 
 @asynccontextmanager
@@ -27,6 +33,16 @@ app.add_middleware(
     https_only=False,
 )
 
+app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+
+
+@app.exception_handler(LoginRequired)
+async def login_required_handler(request: Request, _: LoginRequired):
+    # HTMX requests need a header-driven redirect instead of a swapped-in login page.
+    if request.headers.get("HX-Request"):
+        return Response(status_code=status.HTTP_200_OK, headers={"HX-Redirect": "/login"})
+    return RedirectResponse("/login", status_code=status.HTTP_303_SEE_OTHER)
+
 
 @app.get("/health", tags=["health"])
 def health():
@@ -36,3 +52,4 @@ def health():
 app.include_router(auth.router)
 app.include_router(accounts.router)
 app.include_router(contracts.router)
+app.include_router(pages.router)

@@ -1,0 +1,13 @@
+<div class="cards">
+  <div class="card"><div class="label">Cash</div><div class="value">{{ summary.cash_balance|money }}</div></div>
+  <div class="card"><div class="label">Equity</div><div class="value">{{ summary.equity|money }}</div></div>
+  <div class="card"><div class="label">Margin Required</div><div class="value">{{ summary.margin_required|money }}</div></div>
+  <div class="card"><div class="label">Excess Margin</div><div class="value {{ summary.excess_margin|pnl_class }}">{{ summary.excess_margin|money }}</div></div>
+  <div class="card"><div class="label">Margin Utilization</div><div class="value">{% if summary.margin_utilization_pct is not none %}{{ summary.margin_utilization_pct }}%{% else %}n/a{% endif %}</div></div>
+  <div class="card">
+    <div class="label">Total P&amp;L</div>
+    <div class="value {{ summary.total_pnl|pnl_class }}">{{ summary.total_pnl|money }}</div>
+    <div class="sub">Realized <span class="{{ summary.realized_pnl|pnl_class }}">{{ summary.realized_pnl|money }}</span>
+      · Unrealized <span class="{{ summary.unrealized_pnl|pnl_class }}">{{ summary.unrealized_pnl|money }}</span></div>
+  </div>
+</div>
