@@ -26,6 +26,26 @@ mm:derivation
     rdfs:label "derivation"@en ;
     skos:definition "How a derived (not stored) concept is computed from stored facts."@en .
 
+mm:formula
+    a owl:AnnotationProperty ;
+    rdfs:label "formula"@en ;
+    skos:definition "Authoritative calculation of a risk measure, written in terms of other ontology terms."@en .
+
+mm:unit
+    a owl:AnnotationProperty ;
+    rdfs:label "unit"@en ;
+    skos:definition "Unit in which a measure is reported (USD or percent)."@en .
+
+mm:dependsOn
+    a owl:AnnotationProperty ;
+    rdfs:label "depends on"@en ;
+    skos:definition "Another ontology term that a measure's formula uses as an input."@en .
+
+mm:signConvention
+    a owl:AnnotationProperty ;
+    rdfs:label "sign convention"@en ;
+    skos:definition "What positive and negative values of a measure mean."@en .
+
 # ---------------------------------------------------------------------
 # Core classes
 # ---------------------------------------------------------------------
@@ -306,3 +326,120 @@ mm:ZN
     mm:multiplier "1000"^^xsd:decimal ;
     mm:tickSize "0.015625"^^xsd:decimal ;
     mm:initialMargin "2200"^^xsd:decimal .
+
+# ---------------------------------------------------------------------
+# Risk measures (P&L and margin)
+# ---------------------------------------------------------------------
+
+mm:RiskMeasure
+    a owl:Class ;
+    rdfs:label "Risk measure"@en ;
+    skos:definition "A calculated monetary amount or ratio that describes the profit, loss or collateral position of a position or an account. Measures are computed on read and never stored."@en .
+
+mm:PositionMeasure
+    a owl:Class ;
+    rdfs:subClassOf mm:RiskMeasure ;
+    rdfs:label "Position measure"@en ;
+    skos:definition "A risk measure evaluated for a single position."@en .
+
+mm:AccountMeasure
+    a owl:Class ;
+    rdfs:subClassOf mm:RiskMeasure ;
+    rdfs:label "Account measure"@en ;
+    skos:definition "A risk measure evaluated for a whole account, usually by aggregating position measures."@en ;
+    owl:disjointWith mm:PositionMeasure .
+
+mm:UnrealizedPnL
+    a mm:PositionMeasure , owl:NamedIndividual ;
+    rdfs:label "Unrealized P&L"@en ;
+    skos:altLabel "Open P&L"@en , "Mark-to-market P&L"@en ;
+    skos:definition "Profit or loss on the open part of a position if it were closed at the last price."@en ;
+    mm:formula "(lastPrice - averageEntryPrice) x netQuantity x multiplier" ;
+    mm:unit "USD" ;
+    mm:signConvention "Positive is profit, negative is loss. The sign of netQuantity makes the formula correct for both long and short positions."@en ;
+    mm:dependsOn mm:lastPrice , mm:averageEntryPrice , mm:netQuantity , mm:multiplier .
+
+mm:RealizedPnL
+    a mm:PositionMeasure , owl:NamedIndividual ;
+    rdfs:label "Realized P&L"@en ;
+    skos:altLabel "Closed P&L"@en ;
+    skos:definition "Profit or loss locked in when a trade reduces or closes a position, measured against the average entry price."@en ;
+    mm:formula "Long: (exitPrice - averageEntryPrice) x closedQuantity x multiplier. Short: the same with the sign flipped." ;
+    mm:unit "USD" ;
+    mm:signConvention "Positive is profit, negative is loss."@en ;
+    mm:dependsOn mm:tradePrice , mm:averageEntryPrice , mm:tradeQuantity , mm:multiplier , mm:AverageCostMatching .
+
+mm:MarginRequirement
+    a mm:PositionMeasure , owl:NamedIndividual ;
+    rdfs:label "Margin requirement"@en ;
+    skos:altLabel "Margin required"@en ;
+    skos:definition "Collateral a position ties up, based on initial margin per contract regardless of direction."@en ;
+    mm:formula "abs(netQuantity) x initialMargin" ;
+    mm:unit "USD" ;
+    mm:dependsOn mm:netQuantity , mm:initialMargin .
+
+mm:AccountRealizedPnL
+    a mm:AccountMeasure , owl:NamedIndividual ;
+    rdfs:label "Account realized P&L"@en ;
+    skos:definition "Realized P&L summed over every contract the account has traded, including fully closed positions."@en ;
+    mm:formula "sum(RealizedPnL) over all contracts traded by the account" ;
+    mm:unit "USD" ;
+    mm:dependsOn mm:RealizedPnL .
+
+mm:AccountUnrealizedPnL
+    a mm:AccountMeasure , owl:NamedIndividual ;
+    rdfs:label "Account unrealized P&L"@en ;
+    skos:definition "Unrealized P&L summed over the account's open positions."@en ;
+    mm:formula "sum(UnrealizedPnL) over open positions" ;
+    mm:unit "USD" ;
+    mm:dependsOn mm:UnrealizedPnL .
+
+mm:TotalPnL
+    a mm:AccountMeasure , owl:NamedIndividual ;
+    rdfs:label "Total P&L"@en ;
+    skos:definition "All profit and loss of the account, realized and unrealized."@en ;
+    mm:formula "AccountRealizedPnL + AccountUnrealizedPnL" ;
+    mm:unit "USD" ;
+    mm:dependsOn mm:AccountRealizedPnL , mm:AccountUnrealizedPnL .
+
+mm:TotalMarginRequirement
+    a mm:AccountMeasure , owl:NamedIndividual ;
+    rdfs:label "Total margin requirement"@en ;
+    skos:definition "Margin requirement summed over the account's open positions."@en ;
+    mm:formula "sum(MarginRequirement) over open positions" ;
+    mm:unit "USD" ;
+    mm:dependsOn mm:MarginRequirement .
+
+mm:AccountEquity
+    a mm:AccountMeasure , owl:NamedIndividual ;
+    rdfs:label "Account equity"@en ;
+    skos:altLabel "Net liquidation value"@en ;
+    skos:definition "What the account would be worth if every open position were closed at the last price."@en ;
+    mm:formula "cashBalance + AccountRealizedPnL + AccountUnrealizedPnL" ;
+    mm:unit "USD" ;
+    mm:dependsOn mm:cashBalance , mm:AccountRealizedPnL , mm:AccountUnrealizedPnL .
+
+mm:ExcessMargin
+    a mm:AccountMeasure , owl:NamedIndividual ;
+    rdfs:label "Excess margin"@en ;
+    skos:altLabel "Margin excess"@en , "Margin deficit (when negative)"@en ;
+    skos:definition "Equity left over after covering the total margin requirement. Trades that make it negative are still accepted; the deficit is only displayed."@en ;
+    mm:formula "AccountEquity - TotalMarginRequirement" ;
+    mm:unit "USD" ;
+    mm:signConvention "Positive is a surplus, negative is a deficit."@en ;
+    mm:dependsOn mm:AccountEquity , mm:TotalMarginRequirement .
+
+mm:MarginUtilization
+    a mm:AccountMeasure , owl:NamedIndividual ;
+    rdfs:label "Margin utilization"@en ;
+    skos:definition "Share of account equity tied up as margin. Undefined (reported as null) when equity is zero or negative."@en ;
+    mm:formula "TotalMarginRequirement / AccountEquity x 100" ;
+    mm:unit "percent" ;
+    mm:dependsOn mm:TotalMarginRequirement , mm:AccountEquity .
+
+mm:MaintenanceMarginRule
+    a owl:NamedIndividual ;
+    rdfs:label "Maintenance margin rule"@en ;
+    skos:definition "Every contract's maintenance margin is 90% of its initial margin."@en ;
+    mm:formula "maintenanceMargin = 0.90 x initialMargin" ;
+    mm:dependsOn mm:initialMargin , mm:maintenanceMargin .
