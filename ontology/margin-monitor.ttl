@@ -1,0 +1,308 @@
+@prefix mm:      <https://example.org/margin-monitor/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# =====================================================================
+# Futures Position & Margin Monitor: domain ontology
+# All instrument values are synthetic demo values, not exchange data.
+# =====================================================================
+
+<https://example.org/margin-monitor/ontology>
+    a owl:Ontology ;
+    rdfs:label "Futures Position & Margin Monitor ontology"@en ;
+    dcterms:description "Shared vocabulary for accounts, futures contracts, trades, derived positions, P&L and margin used by the Margin Monitor application."@en ;
+    owl:versionInfo "1.0.0" .
+
+# ---------------------------------------------------------------------
+# Annotation properties
+# ---------------------------------------------------------------------
+
+mm:derivation
+    a owl:AnnotationProperty ;
+    rdfs:label "derivation"@en ;
+    skos:definition "How a derived (not stored) concept is computed from stored facts."@en .
+
+# ---------------------------------------------------------------------
+# Core classes
+# ---------------------------------------------------------------------
+
+mm:Account
+    a owl:Class ;
+    rdfs:label "Account"@en ;
+    skos:altLabel "Trading account"@en ;
+    skos:definition "A futures trading account that holds a cash balance and against which trades are booked and margin is assessed."@en .
+
+mm:FuturesContract
+    a owl:Class ;
+    rdfs:label "Futures contract"@en ;
+    skos:altLabel "Contract"@en , "Instrument"@en ;
+    skos:definition "A standardized exchange-traded agreement to buy or sell an underlying at a future date, identified by a symbol and described by its contract specification (multiplier, tick size, margin)."@en .
+
+mm:Trade
+    a owl:Class ;
+    rdfs:label "Trade"@en ;
+    skos:altLabel "Fill"@en , "Execution"@en ;
+    skos:definition "A single executed buy or sell of a whole number of contracts at a positive price for one account."@en .
+
+mm:TradeSide
+    a owl:Class ;
+    rdfs:label "Trade side"@en ;
+    skos:definition "The direction of a trade: BUY increases the net quantity, SELL decreases it."@en ;
+    owl:oneOf ( mm:Buy mm:Sell ) .
+
+mm:Buy
+    a mm:TradeSide , owl:NamedIndividual ;
+    rdfs:label "BUY"@en ;
+    skos:definition "Trade side that adds contracts to the net quantity."@en .
+
+mm:Sell
+    a mm:TradeSide , owl:NamedIndividual ;
+    rdfs:label "SELL"@en ;
+    skos:definition "Trade side that removes contracts from the net quantity."@en .
+
+mm:Position
+    a owl:Class ;
+    rdfs:label "Position"@en ;
+    skos:altLabel "Open position"@en ;
+    skos:definition "The net open exposure of one account in one futures contract. A position is derived from trades and is never stored; a net quantity of zero means there is no open position."@en ;
+    mm:derivation "Replay the account's trades for the contract in execution order using average-cost matching; net quantity = total bought - total sold."@en .
+
+mm:LongPosition
+    a owl:Class ;
+    rdfs:subClassOf mm:Position ;
+    rdfs:label "Long position"@en ;
+    skos:definition "A position with a positive net quantity; it gains when the price rises."@en .
+
+mm:ShortPosition
+    a owl:Class ;
+    rdfs:subClassOf mm:Position ;
+    rdfs:label "Short position"@en ;
+    skos:definition "A position with a negative net quantity; it gains when the price falls."@en ;
+    owl:disjointWith mm:LongPosition .
+
+mm:AverageCostMatching
+    a owl:NamedIndividual ;
+    rdfs:label "Average-cost matching"@en ;
+    skos:definition "Position-keeping method in which trades that increase a position update a quantity-weighted average entry price, and trades that reduce it realize P&L against that average without changing it. A trade that crosses zero opens the remainder at the trade price."@en .
+
+# ---------------------------------------------------------------------
+# Object properties
+# ---------------------------------------------------------------------
+
+mm:bookedTo
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "booked to"@en ;
+    skos:definition "The account a trade belongs to."@en ;
+    rdfs:domain mm:Trade ;
+    rdfs:range mm:Account .
+
+mm:tradedContract
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "traded contract"@en ;
+    skos:definition "The futures contract a trade was executed in."@en ;
+    rdfs:domain mm:Trade ;
+    rdfs:range mm:FuturesContract .
+
+mm:hasSide
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has side"@en ;
+    skos:definition "Whether a trade is a BUY or a SELL."@en ;
+    rdfs:domain mm:Trade ;
+    rdfs:range mm:TradeSide .
+
+mm:heldIn
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "held in"@en ;
+    skos:definition "The account that holds a position."@en ;
+    rdfs:domain mm:Position ;
+    rdfs:range mm:Account .
+
+mm:positionContract
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "position contract"@en ;
+    skos:definition "The futures contract a position is in."@en ;
+    rdfs:domain mm:Position ;
+    rdfs:range mm:FuturesContract .
+
+mm:derivedFrom
+    a owl:ObjectProperty ;
+    rdfs:label "derived from"@en ;
+    skos:definition "The trades that were replayed to produce a position."@en ;
+    rdfs:domain mm:Position ;
+    rdfs:range mm:Trade .
+
+mm:matchingMethod
+    a owl:ObjectProperty ;
+    rdfs:label "matching method"@en ;
+    skos:definition "The position-keeping method used to derive a position from its trades."@en ;
+    rdfs:domain mm:Position .
+
+# ---------------------------------------------------------------------
+# Datatype properties: account
+# ---------------------------------------------------------------------
+
+mm:accountName
+    a owl:DatatypeProperty ;
+    rdfs:label "account name"@en ;
+    skos:definition "Human-readable name of an account."@en ;
+    rdfs:domain mm:Account ;
+    rdfs:range xsd:string .
+
+mm:cashBalance
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "cash balance"@en ;
+    skos:definition "Cash deposited in the account in USD, before any realized or unrealized P&L."@en ;
+    rdfs:domain mm:Account ;
+    rdfs:range xsd:decimal .
+
+# ---------------------------------------------------------------------
+# Datatype properties: contract specification
+# ---------------------------------------------------------------------
+
+mm:symbol
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "symbol"@en ;
+    skos:altLabel "Ticker"@en ;
+    skos:definition "Short unique code identifying a futures contract."@en ;
+    rdfs:domain mm:FuturesContract ;
+    rdfs:range xsd:string .
+
+mm:contractName
+    a owl:DatatypeProperty ;
+    rdfs:label "contract name"@en ;
+    skos:definition "Descriptive name of a futures contract."@en ;
+    rdfs:domain mm:FuturesContract ;
+    rdfs:range xsd:string .
+
+mm:multiplier
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "contract multiplier"@en ;
+    skos:altLabel "Point value"@en ;
+    skos:definition "USD value of a 1.0 move in price for one contract."@en ;
+    rdfs:domain mm:FuturesContract ;
+    rdfs:range xsd:decimal .
+
+mm:tickSize
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "tick size"@en ;
+    skos:definition "Minimum price increment of a futures contract."@en ;
+    rdfs:domain mm:FuturesContract ;
+    rdfs:range xsd:decimal .
+
+mm:initialMargin
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "initial margin"@en ;
+    skos:altLabel "IM"@en ;
+    skos:definition "USD collateral required per contract to open or hold a position."@en ;
+    rdfs:domain mm:FuturesContract ;
+    rdfs:range xsd:decimal .
+
+mm:maintenanceMargin
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "maintenance margin"@en ;
+    skos:altLabel "MM"@en ;
+    skos:definition "USD collateral level per contract below which the account would be called for more margin. In this application it is 90% of initial margin."@en ;
+    rdfs:domain mm:FuturesContract ;
+    rdfs:range xsd:decimal .
+
+mm:lastPrice
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "last price"@en ;
+    skos:altLabel "Mark price"@en ;
+    skos:definition "Current price of a contract used to mark open positions to market."@en ;
+    rdfs:domain mm:FuturesContract ;
+    rdfs:range xsd:decimal .
+
+# ---------------------------------------------------------------------
+# Datatype properties: trade
+# ---------------------------------------------------------------------
+
+mm:tradeQuantity
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "trade quantity"@en ;
+    skos:definition "Number of contracts traded. Always a whole number greater than zero; direction comes from the side."@en ;
+    rdfs:domain mm:Trade ;
+    rdfs:range xsd:positiveInteger .
+
+mm:tradePrice
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "trade price"@en ;
+    skos:definition "Price at which the trade was executed. Always greater than zero."@en ;
+    rdfs:domain mm:Trade ;
+    rdfs:range xsd:decimal .
+
+mm:executedAt
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "executed at"@en ;
+    skos:definition "Timestamp of execution; trades are replayed in this order to derive positions."@en ;
+    rdfs:domain mm:Trade ;
+    rdfs:range xsd:dateTime .
+
+# ---------------------------------------------------------------------
+# Datatype properties: position (derived)
+# ---------------------------------------------------------------------
+
+mm:netQuantity
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "net quantity"@en ;
+    skos:definition "Total contracts bought minus total contracts sold. Positive is long, negative is short."@en ;
+    rdfs:domain mm:Position ;
+    rdfs:range xsd:integer ;
+    mm:derivation "sum(quantity where side = BUY) - sum(quantity where side = SELL)"@en .
+
+mm:averageEntryPrice
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "average entry price"@en ;
+    skos:altLabel "Average cost"@en ;
+    skos:definition "Quantity-weighted average price of the trades that built the current open position, under average-cost matching."@en ;
+    rdfs:domain mm:Position ;
+    rdfs:range xsd:decimal ;
+    mm:derivation "On an increasing trade: (avg x |net| + price x qty) / (|net| + qty). Unchanged on a reducing trade; reset when the position closes."@en .
+
+# ---------------------------------------------------------------------
+# Synthetic contract catalogue (demo values only)
+# ---------------------------------------------------------------------
+
+mm:ES
+    a mm:FuturesContract , owl:NamedIndividual ;
+    mm:symbol "ES" ;
+    mm:contractName "E-mini S&P 500" ;
+    mm:multiplier "50"^^xsd:decimal ;
+    mm:tickSize "0.25"^^xsd:decimal ;
+    mm:initialMargin "12000"^^xsd:decimal .
+
+mm:NQ
+    a mm:FuturesContract , owl:NamedIndividual ;
+    mm:symbol "NQ" ;
+    mm:contractName "E-mini Nasdaq-100" ;
+    mm:multiplier "20"^^xsd:decimal ;
+    mm:tickSize "0.25"^^xsd:decimal ;
+    mm:initialMargin "17500"^^xsd:decimal .
+
+mm:CL
+    a mm:FuturesContract , owl:NamedIndividual ;
+    mm:symbol "CL" ;
+    mm:contractName "Crude Oil" ;
+    mm:multiplier "1000"^^xsd:decimal ;
+    mm:tickSize "0.01"^^xsd:decimal ;
+    mm:initialMargin "6500"^^xsd:decimal .
+
+mm:GC
+    a mm:FuturesContract , owl:NamedIndividual ;
+    mm:symbol "GC" ;
+    mm:contractName "Gold" ;
+    mm:multiplier "100"^^xsd:decimal ;
+    mm:tickSize "0.10"^^xsd:decimal ;
+    mm:initialMargin "9000"^^xsd:decimal .
+
+mm:ZN
+    a mm:FuturesContract , owl:NamedIndividual ;
+    mm:symbol "ZN" ;
+    mm:contractName "10-Year Treasury Note" ;
+    mm:multiplier "1000"^^xsd:decimal ;
+    mm:tickSize "0.015625"^^xsd:decimal ;
+    mm:initialMargin "2200"^^xsd:decimal .
