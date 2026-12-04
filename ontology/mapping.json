@@ -1,0 +1,272 @@
+{
+  "ontology": "ontology/margin-monitor.ttl",
+  "namespace": "https://example.org/margin-monitor/ontology#",
+  "description": "Where each ontology term lives in the application: ORM model and table, column, Python code, API schema fields, HTTP endpoints and on-screen labels.",
+  "terms": {
+    "Account": {
+      "model": "app.models.Account",
+      "table": "accounts"
+    },
+    "accountName": {
+      "column": "accounts.name",
+      "api_fields": ["SummaryOut.account_name"]
+    },
+    "cashBalance": {
+      "column": "accounts.cash_balance",
+      "api_fields": ["SummaryOut.cash_balance"],
+      "ui_label": "Cash"
+    },
+
+    "FuturesContract": {
+      "model": "app.models.Contract",
+      "table": "contracts",
+      "endpoints": ["GET /api/contracts"]
+    },
+    "symbol": {
+      "column": "contracts.symbol",
+      "api_fields": ["ContractOut.symbol", "PositionOut.symbol", "TradeIn.symbol", "TradeOut.symbol"],
+      "ui_label": "Symbol"
+    },
+    "contractName": {
+      "column": "contracts.name",
+      "api_fields": ["ContractOut.name", "PositionOut.name"],
+      "ui_label": "Contract"
+    },
+    "multiplier": {
+      "column": "contracts.multiplier",
+      "api_fields": ["ContractOut.multiplier"],
+      "ui_label": "Multiplier"
+    },
+    "tickSize": {
+      "column": "contracts.tick_size",
+      "api_fields": ["ContractOut.tick_size"],
+      "ui_label": "Tick"
+    },
+    "initialMargin": {
+      "column": "contracts.initial_margin",
+      "api_fields": ["ContractOut.initial_margin"],
+      "ui_label": "Initial Margin"
+    },
+    "maintenanceMargin": {
+      "column": "contracts.maintenance_margin",
+      "api_fields": ["ContractOut.maintenance_margin"],
+      "ui_label": "Maint. Margin"
+    },
+    "lastPrice": {
+      "column": "contracts.last_price",
+      "api_fields": ["ContractOut.last_price", "PositionOut.last_price", "PriceIn.price"],
+      "endpoints": ["POST /api/contracts/{symbol}/price"],
+      "ui_label": "Last Price"
+    },
+
+    "Trade": {
+      "model": "app.models.Trade",
+      "table": "trades",
+      "endpoints": ["GET /api/accounts/{account_id}/trades", "POST /api/accounts/{account_id}/trades"]
+    },
+    "TradeSide": {
+      "code": ["app.schemas.TradeIn"],
+      "column": "trades.side"
+    },
+    "Buy": {
+      "code": ["app.services.calculations.PositionState.apply"]
+    },
+    "Sell": {
+      "code": ["app.services.calculations.PositionState.apply"]
+    },
+    "bookedTo": {
+      "column": "trades.account_id",
+      "api_fields": ["TradeOut.account_id"]
+    },
+    "tradedContract": {
+      "column": "trades.symbol",
+      "api_fields": ["TradeIn.symbol", "TradeOut.symbol"]
+    },
+    "hasSide": {
+      "column": "trades.side",
+      "api_fields": ["TradeIn.side", "TradeOut.side"],
+      "ui_label": "Side"
+    },
+    "tradeQuantity": {
+      "column": "trades.quantity",
+      "api_fields": ["TradeIn.quantity", "TradeOut.quantity"],
+      "ui_label": "Quantity"
+    },
+    "tradePrice": {
+      "column": "trades.price",
+      "api_fields": ["TradeIn.price", "TradeOut.price"],
+      "ui_label": "Price"
+    },
+    "executedAt": {
+      "column": "trades.executed_at",
+      "api_fields": ["TradeOut.executed_at"],
+      "ui_label": "Executed"
+    },
+
+    "Position": {
+      "code": ["app.services.calculations.PositionState", "app.services.calculations.PositionRow"],
+      "endpoints": ["GET /api/accounts/{account_id}/positions"]
+    },
+    "LongPosition": {
+      "code": ["app.services.calculations.PositionRow.side"],
+      "api_fields": ["PositionOut.side"]
+    },
+    "ShortPosition": {
+      "code": ["app.services.calculations.PositionRow.side"],
+      "api_fields": ["PositionOut.side"]
+    },
+    "AverageCostMatching": {
+      "code": ["app.services.calculations.PositionState.apply"]
+    },
+    "heldIn": {
+      "code": ["app.services.portfolio.account_summary"]
+    },
+    "positionContract": {
+      "code": ["app.services.calculations.build_positions"],
+      "api_fields": ["PositionOut.symbol"]
+    },
+    "derivedFrom": {
+      "code": ["app.services.calculations.build_positions"]
+    },
+    "matchingMethod": {
+      "code": ["app.services.calculations.PositionState.apply"]
+    },
+    "netQuantity": {
+      "code": ["app.services.calculations.PositionState.net_quantity"],
+      "api_fields": ["PositionOut.net_quantity"],
+      "ui_label": "Net Qty"
+    },
+    "averageEntryPrice": {
+      "code": ["app.services.calculations.PositionState.average_entry_price"],
+      "api_fields": ["PositionOut.average_entry_price"],
+      "ui_label": "Avg Entry"
+    },
+
+    "UnrealizedPnL": {
+      "code": ["app.services.calculations.unrealized_pnl"],
+      "api_fields": ["PositionOut.unrealized_pnl"],
+      "ui_label": "Unrealized P&L"
+    },
+    "RealizedPnL": {
+      "code": ["app.services.calculations.realized_pnl"],
+      "api_fields": ["PositionOut.realized_pnl"],
+      "ui_label": "Realized P&L"
+    },
+    "MarginRequirement": {
+      "code": ["app.services.calculations.margin_required"],
+      "api_fields": ["PositionOut.margin_required"],
+      "ui_label": "Margin Req."
+    },
+    "AccountRealizedPnL": {
+      "code": ["app.services.calculations.summarize_account"],
+      "api_fields": ["SummaryOut.realized_pnl"],
+      "ui_label": "Realized"
+    },
+    "AccountUnrealizedPnL": {
+      "code": ["app.services.calculations.summarize_account"],
+      "api_fields": ["SummaryOut.unrealized_pnl"],
+      "ui_label": "Unrealized"
+    },
+    "TotalPnL": {
+      "code": ["app.services.calculations.summarize_account"],
+      "api_fields": ["SummaryOut.total_pnl"],
+      "ui_label": "Total P&L"
+    },
+    "TotalMarginRequirement": {
+      "code": ["app.services.calculations.summarize_account"],
+      "api_fields": ["SummaryOut.margin_required"],
+      "ui_label": "Margin Required"
+    },
+    "AccountEquity": {
+      "code": ["app.services.calculations.account_equity"],
+      "api_fields": ["SummaryOut.equity"],
+      "ui_label": "Equity"
+    },
+    "ExcessMargin": {
+      "code": ["app.services.calculations.excess_margin"],
+      "api_fields": ["SummaryOut.excess_margin"],
+      "ui_label": "Excess Margin"
+    },
+    "MarginUtilization": {
+      "code": ["app.services.calculations.margin_utilization_pct"],
+      "api_fields": ["SummaryOut.margin_utilization_pct"],
+      "ui_label": "Margin Utilization"
+    },
+    "MaintenanceMarginRule": {
+      "code": ["app.seed.MAINTENANCE_RATIO"]
+    },
+
+    "User": {
+      "model": "app.models.User",
+      "table": "users",
+      "endpoints": ["GET /api/auth/me"]
+    },
+    "username": {
+      "column": "users.username",
+      "api_fields": ["UserOut.username", "LoginRequest.username"],
+      "ui_label": "Username"
+    },
+    "hasRole": {
+      "column": "users.role",
+      "api_fields": ["UserOut.role"]
+    },
+    "ownsAccount": {
+      "column": "users.account_id",
+      "api_fields": ["UserOut.account_id"]
+    },
+    "roleCode": {
+      "column": "users.role",
+      "code": ["app.services.auth.TRADER", "app.services.auth.RISK_MANAGER"]
+    },
+    "grants": {
+      "code": [
+        "app.services.auth.can_view_account",
+        "app.services.auth.can_trade_account",
+        "app.services.auth.require_risk_manager"
+      ]
+    },
+    "TraderRole": {
+      "code": ["app.services.auth.TRADER"]
+    },
+    "RiskManagerRole": {
+      "code": ["app.services.auth.RISK_MANAGER"]
+    },
+    "ViewOwnAccount": {
+      "code": ["app.services.auth.can_view_account"],
+      "endpoints": [
+        "GET /api/accounts/{account_id}/summary",
+        "GET /api/accounts/{account_id}/positions",
+        "GET /api/accounts/{account_id}/trades",
+        "GET /",
+        "GET /trades"
+      ]
+    },
+    "ViewAllAccounts": {
+      "code": ["app.services.auth.can_view_account", "app.routers.pages.resolve_account"],
+      "endpoints": [
+        "GET /api/accounts/{account_id}/summary",
+        "GET /api/accounts/{account_id}/positions",
+        "GET /api/accounts/{account_id}/trades",
+        "GET /",
+        "GET /trades"
+      ]
+    },
+    "AddTradeOwnAccount": {
+      "code": ["app.services.auth.can_trade_account"],
+      "endpoints": ["POST /api/accounts/{account_id}/trades", "POST /trades"],
+      "ui_label": "Add trade"
+    },
+    "ViewContracts": {
+      "endpoints": ["GET /api/contracts", "GET /prices"]
+    },
+    "ChangePrice": {
+      "code": ["app.services.auth.require_risk_manager"],
+      "endpoints": ["POST /api/contracts/{symbol}/price", "POST /prices/{symbol}"]
+    },
+    "ResetSeedData": {
+      "code": ["app.seed.reset_database"],
+      "endpoints": ["POST /api/admin/reset", "POST /admin/reset"],
+      "ui_label": "Reset seed data"
+    }
+  }
+}
