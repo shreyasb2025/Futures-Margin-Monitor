@@ -443,3 +443,101 @@ mm:MaintenanceMarginRule
     skos:definition "Every contract's maintenance margin is 90% of its initial margin."@en ;
     mm:formula "maintenanceMargin = 0.90 x initialMargin" ;
     mm:dependsOn mm:initialMargin , mm:maintenanceMargin .
+# ---------------------------------------------------------------------
+# Access control: users, roles and permissions
+# ---------------------------------------------------------------------
+
+mm:User
+    a owl:Class ;
+    rdfs:label "User"@en ;
+    skos:definition "A person who signs in to the application with a username and password and acts under exactly one role."@en .
+
+mm:Role
+    a owl:Class ;
+    rdfs:label "Role"@en ;
+    skos:definition "A named set of permissions assigned to a user."@en ;
+    owl:oneOf ( mm:TraderRole mm:RiskManagerRole ) .
+
+mm:Permission
+    a owl:Class ;
+    rdfs:label "Permission"@en ;
+    skos:definition "An action a role is allowed to perform. Anything not granted is denied (HTTP 403 for a signed-in user)."@en .
+
+mm:hasRole
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has role"@en ;
+    skos:definition "The single role a user acts under."@en ;
+    rdfs:domain mm:User ;
+    rdfs:range mm:Role .
+
+mm:ownsAccount
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "owns account"@en ;
+    skos:definition "The account a trader owns and may trade. Risk managers own no account."@en ;
+    rdfs:domain mm:User ;
+    rdfs:range mm:Account .
+
+mm:grants
+    a owl:ObjectProperty ;
+    rdfs:label "grants"@en ;
+    skos:definition "A permission that holders of a role are allowed to exercise."@en ;
+    rdfs:domain mm:Role ;
+    rdfs:range mm:Permission .
+
+mm:username
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "username"@en ;
+    skos:definition "Unique sign-in name of a user. Passwords are stored only as bcrypt hashes and are not part of this vocabulary."@en ;
+    rdfs:domain mm:User ;
+    rdfs:range xsd:string .
+
+mm:roleCode
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "role code"@en ;
+    skos:definition "Machine value used for a role in storage and APIs."@en ;
+    rdfs:domain mm:Role ;
+    rdfs:range xsd:string .
+
+mm:TraderRole
+    a mm:Role , owl:NamedIndividual ;
+    rdfs:label "Trader"@en ;
+    skos:definition "A user who views and trades only the account they own."@en ;
+    mm:roleCode "trader" ;
+    mm:grants mm:ViewOwnAccount , mm:AddTradeOwnAccount , mm:ViewContracts .
+
+mm:RiskManagerRole
+    a mm:Role , owl:NamedIndividual ;
+    rdfs:label "Risk manager"@en ;
+    skos:definition "A user who oversees every account and controls market prices and demo data, but never books trades."@en ;
+    mm:roleCode "risk_manager" ;
+    mm:grants mm:ViewAllAccounts , mm:ViewContracts , mm:ChangePrice , mm:ResetSeedData .
+
+mm:ViewOwnAccount
+    a mm:Permission , owl:NamedIndividual ;
+    rdfs:label "View own account"@en ;
+    skos:definition "View the dashboard, positions and trades of the account the user owns."@en .
+
+mm:ViewAllAccounts
+    a mm:Permission , owl:NamedIndividual ;
+    rdfs:label "View all accounts"@en ;
+    skos:definition "View the dashboard, positions and trades of any account."@en .
+
+mm:AddTradeOwnAccount
+    a mm:Permission , owl:NamedIndividual ;
+    rdfs:label "Add trade to own account"@en ;
+    skos:definition "Book a new trade in the account the user owns."@en .
+
+mm:ViewContracts
+    a mm:Permission , owl:NamedIndividual ;
+    rdfs:label "View contracts and prices"@en ;
+    skos:definition "View the contract catalogue and last prices."@en .
+
+mm:ChangePrice
+    a mm:Permission , owl:NamedIndividual ;
+    rdfs:label "Change a price"@en ;
+    skos:definition "Set a contract's last price to simulate a market move."@en .
+
+mm:ResetSeedData
+    a mm:Permission , owl:NamedIndividual ;
+    rdfs:label "Reset seed data"@en ;
+    skos:definition "Reload the synthetic seed data, discarding all changes."@en .
