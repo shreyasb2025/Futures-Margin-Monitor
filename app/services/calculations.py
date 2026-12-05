@@ -2,6 +2,9 @@
 
 Functions are pure: they take plain values / simple objects and return Decimals,
 so they can be unit tested without a database.
+
+Terms in the docstrings (mm:...) refer to the domain ontology in
+ontology/margin-monitor.ttl; ontology/mapping.json maps them back to this code.
 """
 
 from collections.abc import Iterable, Mapping
@@ -30,7 +33,10 @@ class ContractLike(Protocol):
 
 @dataclass
 class PositionState:
-    """Running state for one account/symbol, built with average-cost matching."""
+    """Running state for one account/symbol, built with average-cost matching.
+
+    Ontology: mm:Position (mm:netQuantity, mm:averageEntryPrice), mm:AverageCostMatching.
+    """
 
     symbol: str
     net_quantity: int = 0
@@ -104,7 +110,10 @@ class AccountSummary:
 def unrealized_pnl(
     last_price: Decimal, average_entry_price: Decimal, net_quantity: int, multiplier: Decimal
 ) -> Decimal:
-    """(last_price - average_entry_price) x net_quantity x multiplier"""
+    """(last_price - average_entry_price) x net_quantity x multiplier
+
+    Ontology: mm:UnrealizedPnL
+    """
     return (Decimal(last_price) - Decimal(average_entry_price)) * net_quantity * Decimal(multiplier)
 
 
@@ -115,26 +124,43 @@ def realized_pnl(
     multiplier: Decimal,
     is_long: bool,
 ) -> Decimal:
-    """(exit - entry) x closed_qty x multiplier for longs; sign flipped for shorts."""
+    """(exit - entry) x closed_qty x multiplier for longs; sign flipped for shorts.
+
+    Ontology: mm:RealizedPnL
+    """
     pnl = (Decimal(exit_price) - Decimal(entry_price)) * closed_quantity * Decimal(multiplier)
     return pnl if is_long else -pnl
 
 
 def margin_required(net_quantity: int, initial_margin: Decimal) -> Decimal:
-    """abs(net_quantity) x initial_margin"""
+    """abs(net_quantity) x initial_margin
+
+    Ontology: mm:MarginRequirement
+    """
     return abs(net_quantity) * Decimal(initial_margin)
 
 
 def account_equity(cash_balance: Decimal, realized: Decimal, unrealized: Decimal) -> Decimal:
+    """cash balance + realized P&L + unrealized P&L
+
+    Ontology: mm:AccountEquity
+    """
     return Decimal(cash_balance) + realized + unrealized
 
 
 def excess_margin(equity: Decimal, total_margin_required: Decimal) -> Decimal:
+    """equity - total margin required (negative means a deficit)
+
+    Ontology: mm:ExcessMargin
+    """
     return equity - total_margin_required
 
 
 def margin_utilization_pct(total_margin_required: Decimal, equity: Decimal) -> Decimal | None:
-    """total margin required / equity x 100. None when equity is not positive."""
+    """total margin required / equity x 100. None when equity is not positive.
+
+    Ontology: mm:MarginUtilization
+    """
     if equity <= 0:
         return None
     return total_margin_required / equity * 100
@@ -160,7 +186,11 @@ def summarize_account(
     trades: Iterable[TradeLike],
     contracts: Mapping[str, ContractLike],
 ) -> AccountSummary:
-    """Full account summary. `trades` must be in execution order (oldest first)."""
+    """Full account summary. `trades` must be in execution order (oldest first).
+
+    Ontology: mm:AccountRealizedPnL, mm:AccountUnrealizedPnL, mm:TotalPnL,
+    mm:TotalMarginRequirement, mm:AccountEquity, mm:ExcessMargin, mm:MarginUtilization.
+    """
     states = build_positions(trades, {s: c.multiplier for s, c in contracts.items()})
 
     rows: list[PositionRow] = []

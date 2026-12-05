@@ -10,7 +10,12 @@ MONEY = Numeric(18, 2)
 PRICE = Numeric(18, 6)
 
 
+# Each model names the ontology concept it stores (see ontology/margin-monitor.ttl).
+
+
 class Account(Base):
+    """Ontology: mm:Account"""
+
     __tablename__ = "accounts"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -21,6 +26,8 @@ class Account(Base):
 
 
 class Contract(Base):
+    """Ontology: mm:FuturesContract"""
+
     __tablename__ = "contracts"
 
     symbol: Mapped[str] = mapped_column(String(10), primary_key=True)
@@ -33,6 +40,8 @@ class Contract(Base):
 
 
 class Trade(Base):
+    """Ontology: mm:Trade. Positions (mm:Position) are derived from these rows, never stored."""
+
     __tablename__ = "trades"
     __table_args__ = (
         CheckConstraint("side IN ('BUY', 'SELL')", name="ck_trade_side"),
@@ -52,6 +61,8 @@ class Trade(Base):
 
 
 class User(Base):
+    """Ontology: mm:User (role values: mm:TraderRole, mm:RiskManagerRole)"""
+
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
