@@ -23,6 +23,10 @@ Open http://127.0.0.1:8000 and sign in with one of the demo users (password `dem
 
 The SQLite database (`margin_monitor.db`) is created and seeded on first start.
 
+## Domain ontology
+
+Business terms (positions, P&L, margin, roles) are defined in [`ontology/`](ontology/README.md).
+
 ## Test
 
 ```
