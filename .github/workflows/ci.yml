@@ -13,9 +13,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install
-        run: |
-          uv venv
-          uv pip install -r requirements.txt
+        # setup-uv already created and activated .venv because python-version is set
+        run: uv pip install -r requirements.txt
       - name: Lint
         run: uv run --no-project ruff check .
       - name: Test
