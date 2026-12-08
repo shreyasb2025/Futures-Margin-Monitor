@@ -71,3 +71,16 @@
 {"event": "context.item.excluded", "id": "seed", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
 {"event": "context.item.excluded", "id": "tests", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
 {"budget": {"limit": 4000, "mandatory": 0, "used": 0}, "context_version": "6ac6bece3eeda82b", "duration_ms": 9, "event": "context.resolved", "gaps": [], "mandatory": [], "scenario_id": null, "status": "ok", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"enterprise": "TJE", "event": "context.resolve.requested", "scenario_id": null, "stage": "review", "task_text": "Add optional email to users\nEPIC-1/AISDLCDEMO-1\nweb\nD-01\nD-02\nD-03\nD-04\nD-05\nD-06\nD-07\nWP-01-TC-31", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.tags.derived", "scenario_id": null, "tags": [], "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "api-routers", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "app-core", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "auth-service", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "calculations", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "models", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "ontology", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "page-routes", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "portfolio-service", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "seed", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"event": "context.item.excluded", "id": "tests", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:49:18+00:00"}
+{"budget": {"limit": 4000, "mandatory": 0, "used": 0}, "context_version": "08f28c52988d1dc2", "duration_ms": 5, "event": "context.resolved", "gaps": [], "mandatory": [], "scenario_id": null, "status": "ok", "timestamp": "2026-12-08T17:49:18+00:00"}
