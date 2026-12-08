@@ -14,7 +14,10 @@ uv pip install -r requirements.txt
 
 ## Run
 
+The app refuses to start without a session secret. Set one first:
+
 ```
+export SESSION_SECRET="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 uv run --no-project uvicorn app.main:app --reload
 ```
 

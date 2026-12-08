@@ -27,9 +27,13 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="Futures Position & Margin Monitor", version="1.0.0", lifespan=lifespan)
 
+_session_secret = os.getenv("SESSION_SECRET")
+if not _session_secret:
+    raise RuntimeError("SESSION_SECRET must be set in the environment; see README 'Run'.")
+
 app.add_middleware(
     SessionMiddleware,
-    secret_key=os.getenv("SESSION_SECRET", "dev-only-secret-change-me"),
+    secret_key=_session_secret,
     session_cookie="mm_session",
     same_site="lax",
     https_only=False,
