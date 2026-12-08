@@ -1,0 +1,73 @@
+{"enterprise": "futures-margin-monitor", "event": "context.refresh.started", "timestamp": "2026-12-07T21:17:48+00:00"}
+{"enterprise": "futures-margin-monitor", "event": "context.refresh.failed", "findings": ["error: component api-routers has no tags", "error: component app-core has no tags", "error: component auth-service has no tags", "error: component calculations has no tags", "error: component models has no tags", "error: component ontology has no tags", "error: component page-routes has no tags", "error: component portfolio-service has no tags", "error: component seed has no tags", "error: component tests has no tags"], "timestamp": "2026-12-07T21:17:48+00:00"}
+{"enterprise": "futures-margin-monitor", "event": "context.refresh.started", "timestamp": "2026-12-07T21:18:00+00:00"}
+{"enterprise": "futures-margin-monitor", "event": "context.refresh.failed", "findings": ["error: unknown tag api on component api-routers", "error: unknown tag rest on component api-routers", "error: unknown tag app on component app-core", "error: unknown tag session on component app-core", "error: unknown tag health on component app-core", "error: unknown tag auth on component auth-service", "error: unknown tag roles on component auth-service", "error: unknown tag sessions on component auth-service", "error: unknown tag margin on component calculations", "error: unknown tag pnl on component calculations", "error: unknown tag positions on component calculations", "error: unknown tag business-rules on component calculations", "error: unknown tag data-model on component models", "error: unknown tag orm on component models", "error: unknown tag ontology on component ontology", "error: unknown tag domain-glossary on component ontology", "error: unknown tag ui on component page-routes", "error: unknown tag htmx on component page-routes", "error: unknown tag portfolio on component portfolio-service", "error: unknown tag trades on component portfolio-service", "error: unknown tag seed-data on component seed", "error: unknown tag testing on component tests"], "timestamp": "2026-12-07T21:18:00+00:00"}
+{"enterprise": "futures-margin-monitor", "event": "context.refresh.started", "timestamp": "2026-12-07T21:18:05+00:00"}
+{"added": 10, "changed": 0, "enterprise": "futures-margin-monitor", "event": "context.refresh.completed", "findings": [], "removed": 0, "timestamp": "2026-12-07T21:18:05+00:00"}
+{"enterprise": "TJE", "event": "context.refresh.started", "timestamp": "2026-12-07T21:21:45+00:00"}
+{"added": 0, "changed": 0, "enterprise": "TJE", "event": "context.refresh.completed", "findings": [], "removed": 0, "timestamp": "2026-12-07T21:21:45+00:00"}
+{"enterprise": "TJE", "event": "context.resolve.requested", "scenario_id": null, "stage": "design", "task_text": "Deliver the work tracked on the Jira board for CME_DEMO.\nJira board\nAdd optional email to users", "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.tags.derived", "scenario_id": null, "tags": [], "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "api-routers", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "app-core", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "auth-service", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "calculations", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "models", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "ontology", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "page-routes", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "portfolio-service", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "seed", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"event": "context.item.excluded", "id": "tests", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T21:53:29+00:00"}
+{"budget": {"limit": 4000, "mandatory": 0, "used": 0}, "context_version": "a3c776cd96c219fe", "duration_ms": 8, "event": "context.resolved", "gaps": [], "mandatory": [], "scenario_id": null, "status": "ok", "timestamp": "2026-12-07T21:53:29+00:00"}
+{"enterprise": "TJE", "event": "context.resolve.requested", "scenario_id": null, "stage": "design", "task_text": "Deliver the work tracked on the Jira board for CME_DEMO.\nJira board\nAdd optional email to users", "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.tags.derived", "scenario_id": null, "tags": [], "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "api-routers", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "app-core", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "auth-service", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "calculations", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "models", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "ontology", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "page-routes", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "portfolio-service", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "seed", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"event": "context.item.excluded", "id": "tests", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-07T22:41:38+00:00"}
+{"budget": {"limit": 4000, "mandatory": 0, "used": 0}, "context_version": "a3c776cd96c219fe", "duration_ms": 10, "event": "context.resolved", "gaps": [], "mandatory": [], "scenario_id": null, "status": "ok", "timestamp": "2026-12-07T22:41:38+00:00"}
+{"enterprise": "TJE", "event": "context.resolve.requested", "scenario_id": null, "stage": "design", "task_text": "Deliver the work tracked on the Jira board for CME_DEMO.\nJira board\nAdd optional email to users", "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.tags.derived", "scenario_id": null, "tags": [], "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "api-routers", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "app-core", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "auth-service", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "calculations", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "models", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "ontology", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "page-routes", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "portfolio-service", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "seed", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"event": "context.item.excluded", "id": "tests", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T06:37:54+00:00"}
+{"budget": {"limit": 4000, "mandatory": 0, "used": 0}, "context_version": "a3c776cd96c219fe", "duration_ms": 11, "event": "context.resolved", "gaps": [], "mandatory": [], "scenario_id": null, "status": "ok", "timestamp": "2026-12-08T06:37:54+00:00"}
+{"enterprise": "TJE", "event": "context.resolve.requested", "scenario_id": null, "stage": "build", "task_text": "Add optional email to users\nEPIC-1/AISDLCDEMO-1", "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.tags.derived", "scenario_id": null, "tags": [], "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "api-routers", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "app-core", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "auth-service", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "calculations", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "models", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "ontology", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "page-routes", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "portfolio-service", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "seed", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"event": "context.item.excluded", "id": "tests", "reason": "below_min_score", "score": 0.3, "timestamp": "2026-12-08T07:10:31+00:00"}
+{"budget": {"limit": 4000, "mandatory": 0, "used": 0}, "context_version": "6f0b50ff826cd346", "duration_ms": 2, "event": "context.resolved", "gaps": [], "mandatory": [], "scenario_id": null, "status": "ok", "timestamp": "2026-12-08T07:10:31+00:00"}
+{"enterprise": "TJE", "event": "context.resolve.requested", "scenario_id": null, "stage": "build", "task_text": "Add optional email to users\nEPIC-1/AISDLCDEMO-1\nweb\nD-01\nD-02\nD-03\nD-04\nD-05\nD-06", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.tags.derived", "scenario_id": null, "tags": [], "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "api-routers", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "app-core", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "auth-service", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "calculations", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "models", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "ontology", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "page-routes", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "portfolio-service", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "seed", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"event": "context.item.excluded", "id": "tests", "reason": "filtered_by_scope", "timestamp": "2026-12-08T17:07:37+00:00"}
+{"budget": {"limit": 4000, "mandatory": 0, "used": 0}, "context_version": "6ac6bece3eeda82b", "duration_ms": 9, "event": "context.resolved", "gaps": [], "mandatory": [], "scenario_id": null, "status": "ok", "timestamp": "2026-12-08T17:07:37+00:00"}

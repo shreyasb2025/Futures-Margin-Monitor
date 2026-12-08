@@ -1,0 +1,23 @@
+{
+  "id": "app-core",
+  "path": "app/main.py, app/database.py",
+  "purpose": "FastAPI app factory, lifespan (init_db + seed_if_empty), session middleware, LoginRequired handler (HX-Redirect for HTMX), /health, SQLAlchemy engine/session (DATABASE_URL env, default SQLite file; StaticPool for in-memory)",
+  "loc": 93,
+  "language": "Python",
+  "framework": "FastAPI, SQLAlchemy 2.0",
+  "dependencies": [
+    "api-routers",
+    "page-routes",
+    "seed",
+    "auth-service"
+  ],
+  "key_files": [
+    "app/main.py",
+    "app/database.py"
+  ],
+  "tags": [
+    "app",
+    "session",
+    "health"
+  ]
+}

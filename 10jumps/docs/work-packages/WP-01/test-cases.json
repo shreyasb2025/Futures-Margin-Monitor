@@ -1,0 +1,1267 @@
+{
+  "wp_id": "WP-01",
+  "upstream_bundle_sha256": "669b8e095c58c84d9e66a5d1550d7657b898db17a52f1441f7973b919f722dad",
+  "generated_at": "2026-12-08T07:20:00Z",
+  "test_cases": [
+    {
+      "id": "WP-01-TC-01",
+      "title": "Users table keeps username, password_hash, role, account_id and gains a nullable email column",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-1",
+      "requirement_id": "FR-1",
+      "given": "a freshly seeded database",
+      "when": "the users table columns are inspected and trader_a signs in with the demo password",
+      "then": "the users table has columns username, password_hash, role and account_id unchanged plus a nullable email column, and POST /api/auth/login returns 200",
+      "tags": [
+        "regression",
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_users_table_gains_nullable_email_and_keeps_existing_columns",
+      "last_run": {
+        "started_at": "2026-12-08T17:36:52.167745Z",
+        "duration_ms": 1113,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1113,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-02",
+      "title": "GET /api/auth/me still returns the current user's id, username, role and account_id",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-2",
+      "requirement_id": "FR-1",
+      "given": "trader_a and risk_mgr are signed in (separately)",
+      "when": "each calls GET /api/auth/me",
+      "then": "trader_a receives 200 with username trader_a, role trader, account_id 1; risk_mgr receives 200 with username risk_mgr, role risk_manager, account_id null; password_hash is never present",
+      "tags": [
+        "regression",
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_me_keeps_existing_fields",
+      "last_run": {
+        "started_at": "2026-12-08T17:36:53.280423Z",
+        "duration_ms": 1287,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1287,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-03",
+      "title": "GET /api/auth/me without a session is rejected with 401",
+      "type": "security",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-2",
+      "requirement_id": "FR-1",
+      "given": "a client with no session cookie",
+      "when": "it calls GET /api/auth/me",
+      "then": "the response is 401 and no user data (username, role, account_id, email) is returned",
+      "tags": [
+        "negative",
+        "security"
+      ],
+      "flow_path": "tests/test_profile.py::test_me_without_session_is_401_without_user_data",
+      "last_run": {
+        "started_at": "2026-12-08T17:36:54.567657Z",
+        "duration_ms": 1148,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1148,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-04",
+      "title": "Nav bar still shows the username and role on authenticated pages",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-3",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they load /, /trades and /prices",
+      "then": "each page's nav bar contains 'trader_a' and the role label 'trader'; for risk_mgr the nav shows 'risk_mgr' and 'risk manager'",
+      "tags": [
+        "regression",
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_nav_still_shows_username_and_role",
+      "last_run": {
+        "started_at": "2026-12-08T17:36:55.716605Z",
+        "duration_ms": 2456,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 2456,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-05",
+      "title": "A user without an email still signs in, is served by /api/auth/me and sees pages",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-4",
+      "requirement_id": "FR-1",
+      "given": "trader_a's email has been cleared to null",
+      "when": "they sign in, call GET /api/auth/me and load /",
+      "then": "login returns 200, /api/auth/me returns 200 with \"email\": null, and / renders with status 200",
+      "tags": [
+        "edge-case"
+      ],
+      "flow_path": "tests/test_profile.py::test_user_without_email_signs_in_and_sees_pages",
+      "last_run": {
+        "started_at": "2026-12-08T17:36:58.173430Z",
+        "duration_ms": 1433,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1433,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-06",
+      "title": "An existing database created before the change is upgraded in place on startup",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-4",
+      "requirement_id": "FR-1",
+      "given": "a SQLite file whose users table has only id, username, password_hash, role, account_id and holds the three seed users",
+      "when": "the startup schema step runs twice",
+      "then": "after the first run the users table has a nullable email column and a unique index uq_users_email, existing rows are unchanged, and the seed users trader_a, trader_b and risk_mgr carry their seed emails; the second run makes no change and raises no error",
+      "tags": [
+        "edge-case",
+        "regression"
+      ],
+      "flow_path": "tests/test_profile.py::test_ensure_user_email_column_upgrades_old_database_and_is_idempotent",
+      "last_run": {
+        "started_at": "2026-12-08T17:36:59.607449Z",
+        "duration_ms": 1004,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1004,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-07",
+      "title": "Several users may have no email at the same time",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-4",
+      "requirement_id": "FR-1",
+      "given": "trader_a and trader_b are signed in (one after the other)",
+      "when": "each sends PATCH /api/auth/me with {\"email\": null}",
+      "then": "both requests return 200 with email null; the unique index does not reject multiple null emails",
+      "tags": [
+        "edge-case"
+      ],
+      "flow_path": "tests/test_profile.py::test_several_users_may_have_null_email",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:00.612430Z",
+        "duration_ms": 1691,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1691,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-08",
+      "title": "Setting an email already used by another user is rejected with 409",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-4",
+      "requirement_id": "FR-1",
+      "given": "trader_a holds trader_a@example.org and trader_b is signed in",
+      "when": "trader_b sends PATCH /api/auth/me with {\"email\": \"trader_a@example.org\"}",
+      "then": "the response is 409 with error EMAIL_CONFLICT, trader_b's stored email is unchanged and trader_a's email is unchanged",
+      "tags": [
+        "negative"
+      ],
+      "flow_path": "tests/test_profile.py::test_duplicate_email_is_409",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:02.303535Z",
+        "duration_ms": 2180,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 2180,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-09",
+      "title": "GET /api/auth/me response shape matches the a3 UserProfile contract",
+      "type": "contract",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-5",
+      "requirement_id": "FR-1",
+      "given": "any signed-in seed user",
+      "when": "they call GET /api/auth/me",
+      "then": "the JSON object always contains the keys username (string), role (string), account_id (integer or null) and email (string or null); existing key id is still present",
+      "tags": [
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_me_matches_user_profile_contract",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:04.483748Z",
+        "duration_ms": 1951,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1951,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-10",
+      "title": "GET /api/auth/me returns the signed-in user's seeded email",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-5",
+      "requirement_id": "FR-1",
+      "given": "a freshly seeded database",
+      "when": "trader_a, then risk_mgr, sign in and call GET /api/auth/me",
+      "then": "trader_a receives email trader_a@example.org and risk_mgr receives email risk_mgr@example.org",
+      "tags": [
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_me_returns_seeded_email",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:06.435235Z",
+        "duration_ms": 1611,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1611,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-11",
+      "title": "GET /api/auth/me resolves identity from the session, not from client input",
+      "type": "security",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-5",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they call GET /api/auth/me?user_id=2 and GET /api/auth/me?username=trader_b",
+      "then": "both responses are 200 and describe trader_a (username trader_a, email trader_a@example.org); trader_b's email is never returned",
+      "tags": [
+        "negative",
+        "security"
+      ],
+      "flow_path": "tests/test_profile.py::test_me_identity_comes_from_session_only",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:08.047182Z",
+        "duration_ms": 1284,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1284,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-12",
+      "title": "GET /api/auth/me returns 503 when the database cannot be reached",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-5",
+      "requirement_id": "FR-1",
+      "given": "a signed-in client and a database session that raises an operational error on read",
+      "when": "the client calls GET /api/auth/me",
+      "then": "the response is 503 with body {\"error\": \"SERVICE_UNAVAILABLE\", \"message\": <non-empty string>}",
+      "tags": [
+        "negative",
+        "edge-case"
+      ],
+      "flow_path": "tests/test_profile.py::test_get_me_returns_503_when_database_unreachable",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:09.331955Z",
+        "duration_ms": 1280,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1280,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-13",
+      "title": "Nav bar shows the email next to the username",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-6",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in with seed email trader_a@example.org",
+      "when": "they load /, /trades and /prices",
+      "then": "the nav bar user block contains 'trader_a', the role label and 'trader_a@example.org' in an element with id nav-email, rendered after the username",
+      "tags": [
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_nav_shows_email_after_username",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:10.612766Z",
+        "duration_ms": 1761,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1761,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-14",
+      "title": "Nav bar omits the email element when the user has no email",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-6",
+      "requirement_id": "FR-1",
+      "given": "trader_a's email has been cleared to null",
+      "when": "they load /",
+      "then": "the nav bar shows 'trader_a' and the role label, contains no visible email text and no 'None' text",
+      "tags": [
+        "edge-case"
+      ],
+      "flow_path": "tests/test_profile.py::test_nav_omits_email_when_not_set",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:12.373779Z",
+        "duration_ms": 1372,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1372,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-15",
+      "title": "Seed users carry distinct example emails on a reserved example domain",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-7",
+      "requirement_id": "FR-1",
+      "given": "the database is reset with the seed data",
+      "when": "the users table is read",
+      "then": "trader_a, trader_b and risk_mgr have the emails trader_a@example.org, trader_b@example.org and risk_mgr@example.org respectively; all three are distinct and use the reserved example.org domain",
+      "tags": [
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_seed_users_have_distinct_example_org_emails",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:13.746010Z",
+        "duration_ms": 1057,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1057,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-16",
+      "title": "Seed reset restores the seed emails after a user changed theirs",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-7",
+      "requirement_id": "FR-1",
+      "given": "trader_a has changed their email to changed@example.org",
+      "when": "risk_mgr calls POST /api/admin/reset and trader_a calls GET /api/auth/me",
+      "then": "trader_a's email is trader_a@example.org again",
+      "tags": [
+        "regression"
+      ],
+      "flow_path": "tests/test_profile.py::test_admin_reset_restores_seed_emails",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:14.803056Z",
+        "duration_ms": 1600,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1600,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-17",
+      "title": "Edit-profile page shows the current email with read-only username and role",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they load / and then GET /profile/edit",
+      "then": "the nav bar contains a link to /profile/edit; /profile/edit returns 200 with heading 'Edit Profile', disabled username and role fields showing trader_a and trader, an email input named email pre-filled with trader_a@example.org, a 'Save Changes' button and a 'Cancel' link to /",
+      "tags": [
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_edit_profile_page_shows_current_email_and_read_only_identity",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:16.403214Z",
+        "duration_ms": 1336,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1336,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-18",
+      "title": "Edit-profile page and its form submit require a session",
+      "type": "security",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "a client with no session cookie",
+      "when": "it calls GET /profile/edit, GET /profile/edit with header HX-Request: true, and POST /profile/edit with email=x@example.org",
+      "then": "the plain GET and the POST are redirected with 303 to /login, the HTMX GET returns an HX-Redirect: /login header, and no user's email changes",
+      "tags": [
+        "negative",
+        "security"
+      ],
+      "flow_path": "tests/test_profile.py::test_edit_profile_requires_session",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:17.739560Z",
+        "duration_ms": 1046,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1046,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-19",
+      "title": "Saving a valid email on the edit-profile page updates it and refreshes the nav bar",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they POST /profile/edit with HX-Request: true and email=new.trader@example.org",
+      "then": "the response is 200 with the success banner 'Your profile has been updated.', the input shows new.trader@example.org, an out-of-band element with id nav-email contains new.trader@example.org, and GET /api/auth/me returns that email",
+      "tags": [
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_edit_profile_saves_valid_email_and_refreshes_nav",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:18.786073Z",
+        "duration_ms": 1305,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1305,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-20",
+      "title": "Saving an invalid email on the edit-profile page shows an inline error and changes nothing",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they POST /profile/edit with email=not-an-email",
+      "then": "the response is 200 with an error banner naming the email as invalid, the input keeps 'not-an-email', and GET /api/auth/me still returns trader_a@example.org",
+      "tags": [
+        "negative"
+      ],
+      "flow_path": "tests/test_profile.py::test_edit_profile_invalid_email_shows_error_and_changes_nothing",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:20.091935Z",
+        "duration_ms": 1253,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1253,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-21",
+      "title": "Submitting an empty email on the edit-profile page clears it",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they POST /profile/edit with email set to an empty string",
+      "then": "the response shows the success banner, GET /api/auth/me returns email null, and the nav bar on / shows no email",
+      "tags": [
+        "edge-case"
+      ],
+      "flow_path": "tests/test_profile.py::test_edit_profile_empty_email_clears_it",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:21.345291Z",
+        "duration_ms": 1445,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1445,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-22",
+      "title": "PATCH /api/auth/me with a valid email updates and returns the full profile",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they send PATCH /api/auth/me with {\"email\": \"  new.trader@example.org  \"}",
+      "then": "the response is 200 with username trader_a, role trader, account_id 1 and email new.trader@example.org (surrounding whitespace removed), and a following GET /api/auth/me returns the same email",
+      "tags": [
+        "happy-path"
+      ],
+      "flow_path": "tests/test_profile.py::test_patch_me_valid_email_is_trimmed_and_returned",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:22.790498Z",
+        "duration_ms": 1436,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1436,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-23",
+      "title": "PATCH /api/auth/me with email null clears the stored email",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they send PATCH /api/auth/me with {\"email\": null}",
+      "then": "the response is 200 with email null and GET /api/auth/me returns email null",
+      "tags": [
+        "edge-case"
+      ],
+      "flow_path": "tests/test_profile.py::test_patch_me_null_clears_email",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:24.227384Z",
+        "duration_ms": 1294,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1294,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-24",
+      "title": "PATCH /api/auth/me rejects malformed emails with 400 INVALID_EMAIL",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they send PATCH /api/auth/me with each of {\"email\": \"not-an-email\"}, \"a@\", \"@example.org\", \"a b@example.org\", \"\", 42",
+      "then": "each response is 400 with error VALIDATION_ERROR and details[0] = {field: email, code: INVALID_EMAIL, message: <non-empty>}; the stored email stays trader_a@example.org",
+      "tags": [
+        "negative"
+      ],
+      "flow_path": "tests/test_profile.py::test_patch_me_rejects_malformed_email",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:25.522010Z",
+        "duration_ms": 2497,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 2497,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-25",
+      "title": "PATCH /api/auth/me enforces the 254-character limit at its boundary",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they send a well-formed email of exactly 254 characters, then one of 255 characters",
+      "then": "the 254-character email is accepted with 200 and stored; the 255-character email is rejected with 400 VALIDATION_ERROR / INVALID_EMAIL and the stored value stays the 254-character email",
+      "tags": [
+        "edge-case"
+      ],
+      "flow_path": "tests/test_profile.py::test_patch_me_length_boundary",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:28.020040Z",
+        "duration_ms": 1516,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1516,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-26",
+      "title": "PATCH /api/auth/me rejects a missing, empty or non-object body with 400 EMPTY_BODY",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they send PATCH /api/auth/me with no body, with {}, with [] and with malformed JSON",
+      "then": "each response is 400 with error EMPTY_BODY and details []; the stored email is unchanged",
+      "tags": [
+        "negative"
+      ],
+      "flow_path": "tests/test_profile.py::test_patch_me_rejects_empty_or_non_object_body",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:29.536834Z",
+        "duration_ms": 2057,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 2057,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-27",
+      "title": "PATCH /api/auth/me rejects unknown fields so identity and role cannot be changed",
+      "type": "security",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in",
+      "when": "they send PATCH /api/auth/me with {\"email\": \"x@example.org\", \"user_id\": 2} and with {\"email\": \"x@example.org\", \"role\": \"risk_manager\"}",
+      "then": "each response is 400 with error VALIDATION_ERROR; trader_a's role, account_id and email are unchanged and trader_b's email is unchanged",
+      "tags": [
+        "negative",
+        "security"
+      ],
+      "flow_path": "tests/test_profile.py::test_patch_me_rejects_unknown_fields",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:31.593951Z",
+        "duration_ms": 1600,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1600,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-28",
+      "title": "PATCH /api/auth/me without a session is rejected with 401",
+      "type": "security",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "a client with no session cookie",
+      "when": "it sends PATCH /api/auth/me with {\"email\": \"x@example.org\"}",
+      "then": "the response is 401 and no user's email changes",
+      "tags": [
+        "negative",
+        "security"
+      ],
+      "flow_path": "tests/test_profile.py::test_patch_me_without_session_is_401",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:33.194203Z",
+        "duration_ms": 1059,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1059,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-29",
+      "title": "Each role edits only its own email; role rules are unchanged",
+      "type": "security",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "risk_mgr is signed in",
+      "when": "they send PATCH /api/auth/me with {\"email\": \"risk.desk@example.org\"} and then GET /api/accounts/1/summary",
+      "then": "the PATCH returns 200 for risk_mgr only (trader_a and trader_b keep their seed emails), and risk_mgr can still view account 1 while trader_a still gets 403 on /api/accounts/2/summary",
+      "tags": [
+        "security",
+        "regression"
+      ],
+      "flow_path": "tests/test_profile.py::test_each_role_edits_only_own_email_and_role_rules_hold",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:34.253224Z",
+        "duration_ms": 1555,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1555,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-30",
+      "title": "PATCH /api/auth/me returns 503 when the database cannot be reached",
+      "type": "integration",
+      "automatable": true,
+      "manual_reason": null,
+      "priority": "Must",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "a signed-in client and a database session that raises an operational error on write",
+      "when": "the client sends PATCH /api/auth/me with a valid email",
+      "then": "the response is 503 with body {\"error\": \"SERVICE_UNAVAILABLE\", \"message\": <non-empty string>}",
+      "tags": [
+        "negative",
+        "edge-case"
+      ],
+      "flow_path": "tests/test_profile.py::test_patch_me_returns_503_when_database_unreachable",
+      "last_run": {
+        "started_at": "2026-12-08T17:37:35.808524Z",
+        "duration_ms": 1322,
+        "status": "PASS",
+        "verdict": "PASS",
+        "attempts": [
+          {
+            "n": 1,
+            "status": "PASS",
+            "duration_ms": 1322,
+            "reason": null
+          }
+        ],
+        "failure_reason": null,
+        "artefact": "10jumps/docs/work-packages/WP-01/evidence/validation-pytest-profile.txt",
+        "runner": "pytest",
+        "rerun_count": 0
+      }
+    },
+    {
+      "id": "WP-01-TC-31",
+      "title": "Edit-profile form behaves as the wireframe in a real browser",
+      "type": "e2e",
+      "automatable": false,
+      "manual_reason": "Client-side HTMX swap and disabled-button behaviour need a real browser; the harness declares no e2e runner (harness.yaml stacks[web].e2e_runner: null) and server responses for the same flow are automated in WP-01-TC-19..21.",
+      "priority": "Should",
+      "ac_id": "FR-1-AC-8",
+      "requirement_id": "FR-1",
+      "given": "trader_a is signed in in a desktop browser with network access to the HTMX CDN",
+      "when": "they open Edit Profile from the nav bar, change the email, press Save Changes, then press Cancel",
+      "then": "while saving the button is disabled and reads 'Saving…', the success banner appears without a full page reload, the nav bar email updates in place, and Cancel returns to the dashboard",
+      "tags": [
+        "happy-path"
+      ],
+      "flow_path": null,
+      "last_run": {
+        "verdict": "PASS",
+        "timestamp": "2026-12-08T17:46:17Z",
+        "evidence": "evidence/manual-tc-31.md",
+        "run_by": "shreyas.battula@tenjumps.com",
+        "mode": "manual"
+      }
+    }
+  ],
+  "coverage_audit": {
+    "fr_acceptance_criteria": [
+      {
+        "id": "FR-1-AC-1",
+        "fr_id": "FR-1",
+        "covered_by": [
+          "WP-01-TC-01"
+        ]
+      },
+      {
+        "id": "FR-1-AC-2",
+        "fr_id": "FR-1",
+        "covered_by": [
+          "WP-01-TC-02",
+          "WP-01-TC-03"
+        ]
+      },
+      {
+        "id": "FR-1-AC-3",
+        "fr_id": "FR-1",
+        "covered_by": [
+          "WP-01-TC-04"
+        ]
+      },
+      {
+        "id": "FR-1-AC-4",
+        "fr_id": "FR-1",
+        "covered_by": [
+          "WP-01-TC-05",
+          "WP-01-TC-06",
+          "WP-01-TC-07",
+          "WP-01-TC-08"
+        ]
+      },
+      {
+        "id": "FR-1-AC-5",
+        "fr_id": "FR-1",
+        "covered_by": [
+          "WP-01-TC-09",
+          "WP-01-TC-10",
+          "WP-01-TC-11",
+          "WP-01-TC-12"
+        ]
+      },
+      {
+        "id": "FR-1-AC-6",
+        "fr_id": "FR-1",
+        "covered_by": [
+          "WP-01-TC-13",
+          "WP-01-TC-14"
+        ]
+      },
+      {
+        "id": "FR-1-AC-7",
+        "fr_id": "FR-1",
+        "covered_by": [
+          "WP-01-TC-15",
+          "WP-01-TC-16"
+        ]
+      },
+      {
+        "id": "FR-1-AC-8",
+        "fr_id": "FR-1",
+        "covered_by": [
+          "WP-01-TC-17",
+          "WP-01-TC-18",
+          "WP-01-TC-19",
+          "WP-01-TC-20",
+          "WP-01-TC-21",
+          "WP-01-TC-22",
+          "WP-01-TC-23",
+          "WP-01-TC-24",
+          "WP-01-TC-25",
+          "WP-01-TC-26",
+          "WP-01-TC-27",
+          "WP-01-TC-28",
+          "WP-01-TC-29",
+          "WP-01-TC-30",
+          "WP-01-TC-31"
+        ]
+      }
+    ],
+    "story_acceptance_criteria": [
+      {
+        "id": "EPIC-1/AISDLCDEMO-1-AC-1",
+        "compound_story_id": "EPIC-1/AISDLCDEMO-1",
+        "covered_by": [
+          "WP-01-TC-01"
+        ],
+        "note": "Text identical to FR-1-AC-1; no supplemental story-level TC needed."
+      },
+      {
+        "id": "EPIC-1/AISDLCDEMO-1-AC-2",
+        "compound_story_id": "EPIC-1/AISDLCDEMO-1",
+        "covered_by": [
+          "WP-01-TC-02",
+          "WP-01-TC-03"
+        ],
+        "note": "Text identical to FR-1-AC-2; no supplemental story-level TC needed."
+      },
+      {
+        "id": "EPIC-1/AISDLCDEMO-1-AC-3",
+        "compound_story_id": "EPIC-1/AISDLCDEMO-1",
+        "covered_by": [
+          "WP-01-TC-04"
+        ],
+        "note": "Text identical to FR-1-AC-3; no supplemental story-level TC needed."
+      },
+      {
+        "id": "EPIC-1/AISDLCDEMO-1-AC-4",
+        "compound_story_id": "EPIC-1/AISDLCDEMO-1",
+        "covered_by": [
+          "WP-01-TC-05",
+          "WP-01-TC-06",
+          "WP-01-TC-07",
+          "WP-01-TC-08"
+        ],
+        "note": "Text identical to FR-1-AC-4; no supplemental story-level TC needed."
+      },
+      {
+        "id": "EPIC-1/AISDLCDEMO-1-AC-5",
+        "compound_story_id": "EPIC-1/AISDLCDEMO-1",
+        "covered_by": [
+          "WP-01-TC-09",
+          "WP-01-TC-10",
+          "WP-01-TC-11",
+          "WP-01-TC-12"
+        ],
+        "note": "Text identical to FR-1-AC-5; no supplemental story-level TC needed."
+      },
+      {
+        "id": "EPIC-1/AISDLCDEMO-1-AC-6",
+        "compound_story_id": "EPIC-1/AISDLCDEMO-1",
+        "covered_by": [
+          "WP-01-TC-13",
+          "WP-01-TC-14"
+        ],
+        "note": "Text identical to FR-1-AC-6; no supplemental story-level TC needed."
+      },
+      {
+        "id": "EPIC-1/AISDLCDEMO-1-AC-7",
+        "compound_story_id": "EPIC-1/AISDLCDEMO-1",
+        "covered_by": [
+          "WP-01-TC-15",
+          "WP-01-TC-16"
+        ],
+        "note": "Text identical to FR-1-AC-7; no supplemental story-level TC needed."
+      },
+      {
+        "id": "EPIC-1/AISDLCDEMO-1-AC-8",
+        "compound_story_id": "EPIC-1/AISDLCDEMO-1",
+        "covered_by": [
+          "WP-01-TC-17",
+          "WP-01-TC-18",
+          "WP-01-TC-19",
+          "WP-01-TC-20",
+          "WP-01-TC-21",
+          "WP-01-TC-22",
+          "WP-01-TC-23",
+          "WP-01-TC-24",
+          "WP-01-TC-25",
+          "WP-01-TC-26",
+          "WP-01-TC-27",
+          "WP-01-TC-28",
+          "WP-01-TC-29",
+          "WP-01-TC-30",
+          "WP-01-TC-31"
+        ],
+        "note": "Text identical to FR-1-AC-8; no supplemental story-level TC needed."
+      }
+    ],
+    "nfrs": [],
+    "uncovered": []
+  }
+}

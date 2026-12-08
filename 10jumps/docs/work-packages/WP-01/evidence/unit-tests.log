@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /home/shreyasbattula/10jumps-AISDLC-Harness/projects/Futures-Margin-Monitor
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-6.0.0
+collected 164 items
+
+tests/test_api.py ..................                                     [ 10%]
+tests/test_auth.py ........................................              [ 35%]
+tests/test_calculations.py ................                              [ 45%]
+tests/test_ontology.py ...............                                   [ 54%]
+tests/test_profile.py .................................................. [ 84%]
+.........................                                                [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/starlette/testclient.py:40
+  /home/shreyasbattula/10jumps-AISDLC-Harness/projects/Futures-Margin-Monitor/.venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 164 passed, 1 warning in 19.67s ========================

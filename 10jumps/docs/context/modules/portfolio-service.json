@@ -1,0 +1,19 @@
+{
+  "id": "portfolio-service",
+  "path": "app/services/portfolio.py",
+  "purpose": "DB access, trade input validation, add_trade, set_price, account summary assembly",
+  "loc": 124,
+  "language": "Python",
+  "framework": "SQLAlchemy",
+  "dependencies": [
+    "models",
+    "calculations"
+  ],
+  "key_files": [
+    "app/services/portfolio.py"
+  ],
+  "tags": [
+    "portfolio",
+    "trades"
+  ]
+}

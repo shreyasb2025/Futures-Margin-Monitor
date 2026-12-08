@@ -1,0 +1,16 @@
+ran_at 2026-12-08T17:34:19Z
+GET /health
+{"status":"ok"}
+HTTP 200
+GET / (no redirect follow)
+HTTP 303 -> http://127.0.0.1:8000/login
+GET / (follow redirects)
+HTTP 200 final http://127.0.0.1:8000/login
+  <title>Login · Margin Monitor</title>
+  <form method="post" action="/login">
+POST /login as trader_a (form)
+HTTP 303 -> http://127.0.0.1:8000/
+GET /login (authenticated, follow redirects)
+HTTP 200 final http://127.0.0.1:8000/
+nav-email span:
+<span id="nav-email" class="email">trader_a@example.org</span>

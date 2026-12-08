@@ -1,0 +1,17 @@
+{
+  "id": "ontology",
+  "path": "ontology/",
+  "purpose": "Domain ontology (Turtle, ~543 lines) and mapping.json tying terms to tables/columns/API fields/endpoints/UI labels; validated by tests/test_ontology.py (rdflib)",
+  "loc": null,
+  "language": "Turtle/JSON",
+  "framework": "rdflib",
+  "dependencies": [],
+  "key_files": [
+    "ontology/margin-monitor.ttl",
+    "ontology/mapping.json"
+  ],
+  "tags": [
+    "ontology",
+    "domain-glossary"
+  ]
+}

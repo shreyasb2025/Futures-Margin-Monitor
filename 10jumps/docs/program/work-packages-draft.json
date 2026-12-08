@@ -1,0 +1,64 @@
+{
+  "schema_version": "v5-context",
+  "sliced_at": "2026-12-08T07:07:52Z",
+  "bundle_prd_hash": "669b8e095c58c84d9e66a5d1550d7657b898db17a52f1441f7973b919f722dad",
+  "context_mode": "brownfield",
+  "work_packages": [
+    {
+      "id": "WP-01",
+      "title": "Add optional email to users",
+      "summary": "Add an optional email field to users, return it from GET /api/auth/me, show it in the nav bar, seed example emails, and add an edit-profile page.",
+      "slice": "vertical",
+      "mode": "extend",
+      "affected_modules": [
+        "models",
+        "auth-service",
+        "api-routers",
+        "page-routes",
+        "seed",
+        "ontology"
+      ],
+      "constraints": [
+        {
+          "id": "C-3",
+          "type": "security",
+          "description": "Demo users share a single documented demo password; local use only",
+          "severity": "P1"
+        },
+        {
+          "id": "C-4",
+          "type": "data",
+          "description": "All data synthetic; not real exchange values",
+          "severity": "P1"
+        },
+        {
+          "id": "C-5",
+          "type": "authorization",
+          "description": "Role rules: trader own account only; risk_manager view-all, price edit, reset, no trading",
+          "severity": "P0"
+        },
+        {
+          "id": "C-11",
+          "type": "interface",
+          "description": "Ontology mapping.json must stay consistent with code (enforced by tests/test_ontology.py)",
+          "severity": "P1"
+        }
+      ],
+      "epics": [
+        "EPIC-1"
+      ],
+      "trace": {
+        "fr_ids": [
+          "FR-1"
+        ],
+        "nfr_ids": [],
+        "story_ids": [
+          "EPIC-1/AISDLCDEMO-1"
+        ]
+      },
+      "stacks": [],
+      "nfr_tasks": [],
+      "merge_note": null
+    }
+  ]
+}

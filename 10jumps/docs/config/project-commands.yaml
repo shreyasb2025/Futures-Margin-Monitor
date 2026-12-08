@@ -1,0 +1,21 @@
+# Typecheck: none configured in the repo (no mypy/pyright); left blank on purpose.
+typecheck:           ""
+test:                uv run --no-project pytest
+test_unit:           uv run --no-project pytest
+test_integration:    uv run --no-project pytest tests/test_api.py tests/test_auth.py
+test_e2e:            ""   # none; HTTP-level tests via FastAPI TestClient
+lint:                uv run --no-project ruff check .
+# ruff is a pinned dependency; `ruff format` is not run by CI (flagged in init report).
+format:              uv run --no-project ruff format .
+build:               ""   # none; no build step
+coverage:            uv run --no-project pytest --cov=app --cov-report=term   # as in CI
+run:                 uv run --no-project uvicorn app.main:app --reload
+
+# design_check omitted: server-rendered Jinja2, no frontend framework recorded in ADR-0001.
+
+typecheck_for_py:    ""
+format_for_py:       uv run --no-project ruff format $FILE
+
+preflight:
+  - uv venv && uv pip install -r requirements.txt
+  - uv run --no-project python -c "import app.main"

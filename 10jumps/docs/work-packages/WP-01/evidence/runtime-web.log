@@ -1,0 +1,16 @@
+INFO:     Started server process [302704]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55370 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55384 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55388 - "GET / HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:55404 - "GET / HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:55404 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55406 - "POST /login HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:55408 - "GET /login HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:55408 - "GET / HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [302704]

@@ -1,0 +1,22 @@
+{
+  "id": "api-routers",
+  "path": "app/routers/accounts.py, auth.py, contracts.py",
+  "purpose": "JSON REST API under /api",
+  "loc": 149,
+  "language": "Python",
+  "framework": "FastAPI",
+  "dependencies": [
+    "portfolio-service",
+    "auth-service",
+    "seed"
+  ],
+  "key_files": [
+    "app/routers/accounts.py",
+    "app/routers/auth.py",
+    "app/routers/contracts.py"
+  ],
+  "tags": [
+    "api",
+    "rest"
+  ]
+}

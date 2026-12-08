@@ -1,0 +1,921 @@
+{
+  "schema_version": 4,
+  "wp_id": "WP-01",
+  "title": "Add optional email to users",
+  "summary": "Add an optional email field to users, return it from GET /api/auth/me, show it in the nav bar, seed example emails, and add an edit-profile page.",
+  "slice": "vertical",
+  "wave": null,
+  "depends_on": [],
+  "stacks": [
+    "web"
+  ],
+  "upstream": {
+    "bundle_path": "10jumps/docs/build/bundle.json",
+    "bundle_sha256": "1ac2f354dfd2094685750c34f57eaa4eb052e69a3823e62e2d9bfa8c357f4989",
+    "artifacts": [
+      {
+        "id": "prd",
+        "type": "prd",
+        "sha256": "669b8e095c58c84d9e66a5d1550d7657b898db17a52f1441f7973b919f722dad"
+      },
+      {
+        "id": "design",
+        "type": "design",
+        "sha256": "3445be87bfe7237807f68095262a114bf45f0e060e0b5ac31711b6d981f227cb"
+      }
+    ],
+    "layer_versions": {
+      "enterprise": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "department": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "project": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "component": "1d16cfa7498458432b5166ff857ba86868b204248f8037c42f6c939718f24457"
+    }
+  },
+  "trace": {
+    "fr_ids": [
+      "FR-1"
+    ],
+    "nfr_ids": [],
+    "story_ids": [
+      "EPIC-1/AISDLCDEMO-1"
+    ],
+    "ac_ids": [],
+    "component": [],
+    "schema": [],
+    "api": []
+  },
+  "phase": "reviewed",
+  "plan": "complete",
+  "plan_validation": "PASS",
+  "gate": "APPROVE",
+  "impl": "complete",
+  "validation": "passed",
+  "review": "PASS",
+  "security": "pending",
+  "integration": "pending",
+  "impl_tasks": [
+    {
+      "id": "T-01",
+      "title": "User.email column, unique index and in-place upgrade step",
+      "status": "done",
+      "predecessors": [],
+      "todos": [
+        {
+          "id": "T-01.1",
+          "title": "User.email String(255) nullable + uq_users_email index",
+          "status": "done"
+        },
+        {
+          "id": "T-01.2",
+          "title": "ensure_user_email_column + init_db returns flag",
+          "status": "done"
+        },
+        {
+          "id": "T-01.3",
+          "title": "Tests TC-01, TC-06 (schema half)",
+          "status": "done"
+        }
+      ],
+      "started_at": "2026-12-08T17:09:45Z",
+      "completed_at": "2026-12-08T17:09:45Z",
+      "files_touched": [
+        "app/models.py",
+        "app/database.py",
+        "tests/test_profile.py"
+      ]
+    },
+    {
+      "id": "T-02",
+      "title": "Seed emails, backfill on upgrade, lifespan wiring",
+      "status": "done",
+      "predecessors": [
+        "T-01"
+      ],
+      "todos": [
+        {
+          "id": "T-02.1",
+          "title": "USERS 5-tuples with example.org emails; reset_database sets email",
+          "status": "done"
+        },
+        {
+          "id": "T-02.2",
+          "title": "backfill_seed_emails(db) -> int",
+          "status": "done"
+        },
+        {
+          "id": "T-02.3",
+          "title": "lifespan: backfill when init_db reports column added",
+          "status": "done"
+        },
+        {
+          "id": "T-02.4",
+          "title": "Tests TC-15, TC-16 (DB check; API check in T-04), TC-06 backfill half",
+          "status": "done"
+        }
+      ],
+      "started_at": "2026-12-08T17:09:58Z",
+      "files_touched": [
+        "app/seed.py",
+        "app/main.py",
+        "tests/test_profile.py"
+      ],
+      "completed_at": "2026-12-08T17:10:46Z"
+    },
+    {
+      "id": "T-03",
+      "title": "Profile service: email normalisation, update, conflict mapping",
+      "status": "done",
+      "predecessors": [
+        "T-01"
+      ],
+      "todos": [
+        {
+          "id": "T-03.1",
+          "title": "ProfileValidationError, EmailConflictError",
+          "status": "done"
+        },
+        {
+          "id": "T-03.2",
+          "title": "normalize_email (strip, 1..254, local<=64, pattern)",
+          "status": "done"
+        },
+        {
+          "id": "T-03.3",
+          "title": "update_email with IntegrityError -> rollback + EmailConflictError",
+          "status": "done"
+        },
+        {
+          "id": "T-03.4",
+          "title": "Unit tests for normalize_email and update_email",
+          "status": "done"
+        }
+      ],
+      "started_at": "2026-12-08T17:10:46Z",
+      "files_touched": [
+        "app/services/profile.py",
+        "tests/test_profile.py"
+      ],
+      "completed_at": "2026-12-08T17:11:26Z"
+    },
+    {
+      "id": "T-04",
+      "title": "GET and PATCH /api/auth/me with a3 contract",
+      "status": "done",
+      "predecessors": [
+        "T-02",
+        "T-03"
+      ],
+      "todos": [
+        {
+          "id": "T-04.1",
+          "title": "UserOut.email; ProfileUpdateIn (extra=forbid, minProperties 1)",
+          "status": "done"
+        },
+        {
+          "id": "T-04.2",
+          "title": "_require_me + 503 SERVICE_UNAVAILABLE on GET /me (D-07)",
+          "status": "done"
+        },
+        {
+          "id": "T-04.3",
+          "title": "PATCH /api/auth/me per ADR-4 (EMPTY_BODY, VALIDATION_ERROR, 409, 503; threadpool write)",
+          "status": "done"
+        },
+        {
+          "id": "T-04.4",
+          "title": "Tests TC-02,-03,-05,-07..-12,-22..-30; TC-16 API assertion restored",
+          "status": "done"
+        }
+      ],
+      "started_at": "2026-12-08T17:11:26Z",
+      "files_touched": [
+        "app/schemas.py",
+        "app/routers/auth.py",
+        "tests/test_profile.py"
+      ],
+      "completed_at": "2026-12-08T17:13:30Z"
+    },
+    {
+      "id": "T-05",
+      "title": "Nav bar email and Edit Profile link",
+      "status": "done",
+      "predecessors": [
+        "T-02"
+      ],
+      "todos": [
+        {
+          "id": "T-05.1",
+          "title": "base.html: #nav-email after username when set; Edit Profile link before spacer",
+          "status": "done"
+        },
+        {
+          "id": "T-05.2",
+          "title": ".topnav .email style",
+          "status": "done"
+        },
+        {
+          "id": "T-05.3",
+          "title": "Tests TC-04, TC-13, TC-14 on /, /trades, /prices",
+          "status": "done"
+        }
+      ],
+      "started_at": "2026-12-08T17:13:30Z",
+      "files_touched": [
+        "app/templates/base.html",
+        "app/static/style.css",
+        "tests/test_profile.py"
+      ],
+      "completed_at": "2026-12-08T17:14:06Z"
+    },
+    {
+      "id": "T-06",
+      "title": "Edit-profile page (GET/POST /profile/edit, templates, OOB nav)",
+      "status": "done",
+      "predecessors": [
+        "T-03",
+        "T-05"
+      ],
+      "todos": [
+        {
+          "id": "T-06.1",
+          "title": "GET/POST /profile/edit via require_page_user and profile.update_email",
+          "status": "done"
+        },
+        {
+          "id": "T-06.2",
+          "title": "profile.html + _profile_form.html with a6 labels, banners, OOB #nav-email",
+          "status": "done"
+        },
+        {
+          "id": "T-06.3",
+          "title": ".banner and .profile-form styles (Saving\u2026 via htmx-request)",
+          "status": "done"
+        },
+        {
+          "id": "T-06.4",
+          "title": "Tests TC-17..TC-21",
+          "status": "done"
+        }
+      ],
+      "started_at": "2026-12-08T17:14:06Z",
+      "files_touched": [
+        "app/routers/pages.py",
+        "app/templates/profile.html",
+        "app/templates/_profile_form.html",
+        "app/static/style.css",
+        "tests/test_profile.py"
+      ],
+      "completed_at": "2026-12-08T17:15:23Z"
+    },
+    {
+      "id": "T-07",
+      "title": "Ontology term mm:email and mapping entry",
+      "status": "done",
+      "predecessors": [
+        "T-04",
+        "T-06"
+      ],
+      "todos": [
+        {
+          "id": "T-07.1",
+          "title": "mm:email DatatypeProperty/FunctionalProperty with label and definition",
+          "status": "done"
+        },
+        {
+          "id": "T-07.2",
+          "title": "mapping.json email term (column, api_fields, endpoints, ui_label)",
+          "status": "done"
+        },
+        {
+          "id": "T-07.3",
+          "title": "tests/test_ontology.py green",
+          "status": "done"
+        }
+      ],
+      "started_at": "2026-12-08T17:15:23Z",
+      "files_touched": [
+        "ontology/margin-monitor.ttl",
+        "ontology/mapping.json"
+      ],
+      "completed_at": "2026-12-08T17:16:01Z"
+    },
+    {
+      "id": "T-08",
+      "title": "docs(readme): profile API, edit-profile page, seed emails, DB upgrade",
+      "status": "done",
+      "predecessors": [],
+      "todos": [
+        {
+          "id": "T-08.1",
+          "title": "README: seed emails, in-place DB upgrade, API section for GET/PATCH /api/auth/me, edit-profile page",
+          "status": "done"
+        }
+      ],
+      "started_at": "2026-12-08T17:16:01Z",
+      "files_touched": [
+        "README.md"
+      ],
+      "completed_at": "2026-12-08T17:16:11Z"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "D-01",
+      "title": "Deliver the schema change without a migration tool",
+      "alternatives": [
+        "alembic",
+        "create-all-and-delete-db",
+        "idempotent-additive-init-step"
+      ],
+      "chosen": "idempotent-additive-init-step",
+      "rationale": "a2 and the HLD assume a versioned migration tool, but the app only runs Base.metadata.create_all, which never alters an existing table; an existing margin_monitor.db would fail on queries selecting users.email and would never receive seed emails. An idempotent step in init_db adds the column and unique index when missing and triggers a one-time seed-email backfill, without a new dependency. No down script; rollback is deleting the synthetic SQLite file (SD-02).",
+      "blast_radius": "data",
+      "reversibility": "mechanical",
+      "adr_ref": null,
+      "upstream_ref": "a2",
+      "created_at": "2026-12-08T07:26:00Z",
+      "created_by": "plan-implementation/plan-authoring"
+    },
+    {
+      "decision_id": "D-02",
+      "title": "Email uniqueness enforced by a unique index, NULLs allowed",
+      "alternatives": [
+        "unique-index-nulls-allowed",
+        "no-constraint",
+        "case-insensitive-normalized-column"
+      ],
+      "chosen": "unique-index-nulls-allowed",
+      "rationale": "a1 (approved ADR) mandates UNIQUE while a2 (approved schema) says no constraint initially; a1 was written to settle the HLD open question and a2 defers uniqueness to later, so a1 is followed (SD-01). SQLite allows multiple NULLs under a unique index; IntegrityError maps to 409 EMAIL_CONFLICT.",
+      "blast_radius": "data",
+      "reversibility": "medium",
+      "adr_ref": null,
+      "upstream_ref": "a1",
+      "created_at": "2026-12-08T07:26:00Z",
+      "created_by": "plan-implementation/plan-authoring"
+    },
+    {
+      "decision_id": "D-03",
+      "title": "Validate email with a standard-library rule, no new dependency",
+      "alternatives": [
+        "stdlib-regex",
+        "pydantic-emailstr-email-validator"
+      ],
+      "chosen": "stdlib-regex",
+      "rationale": "a3/a4 require server-side RFC 5321 format validation capped at 254 characters; EmailStr needs email-validator, which is not installed, and a4 forbids adding a dependency solely for this rule. A pure normalize_email function strips, length-checks and pattern-checks.",
+      "blast_radius": "feature",
+      "reversibility": "mechanical",
+      "adr_ref": null,
+      "upstream_ref": "a4",
+      "created_at": "2026-12-08T07:26:00Z",
+      "created_by": "plan-implementation/plan-authoring"
+    },
+    {
+      "decision_id": "D-04",
+      "title": "PATCH /api/auth/me body handling and error contract",
+      "alternatives": [
+        "raw-body-parse-scoped-errors",
+        "pydantic-body-global-422-handler",
+        "a3-401-envelope-change"
+      ],
+      "chosen": "raw-body-parse-scoped-errors",
+      "rationale": "a3 requires 400 envelopes (EMPTY_BODY, VALIDATION_ERROR/INVALID_EMAIL) where FastAPI defaults to 422, and 503 when the database is unreachable, while a4 keeps the existing auth dependency and its 401 body unchanged. Parsing the body in the handler and a route-scoped 503 wrapper meet a3 without changing any other route (SD-03).",
+      "blast_radius": "service",
+      "reversibility": "mechanical",
+      "adr_ref": null,
+      "upstream_ref": "a3",
+      "created_at": "2026-12-08T07:26:00Z",
+      "created_by": "plan-implementation/plan-authoring"
+    },
+    {
+      "decision_id": "D-05",
+      "title": "Edit-profile page as a server-rendered HTMX page sharing the profile service",
+      "alternatives": [
+        "htmx-page-route-shared-service",
+        "vanilla-js-fetch-patch",
+        "htmx-json-enc-extension"
+      ],
+      "chosen": "htmx-page-route-shared-service",
+      "rationale": "a5 assumes an SPA with a client store calling PATCH /api/auth/me; this app renders Jinja2 and posts HTMX forms to page routes that share service functions with the JSON API, and the harness has no browser e2e runner. GET/POST /profile/edit reuse profile.update_email and an out-of-band swap refreshes the nav email (SD-04).",
+      "blast_radius": "feature",
+      "reversibility": "mechanical",
+      "adr_ref": null,
+      "upstream_ref": "a5",
+      "created_at": "2026-12-08T07:26:00Z",
+      "created_by": "plan-implementation/plan-authoring"
+    },
+    {
+      "decision_id": "D-06",
+      "title": "Scope of edit-profile and email uniqueness for WP-01",
+      "alternatives": [
+        "own-email-edit-plus-unique-index",
+        "api-only-no-page",
+        "no-uniqueness"
+      ],
+      "chosen": "own-email-edit-plus-unique-index",
+      "rationale": "FR-1-AC-8 is the bare phrase 'Edit-profile page' and uniqueness was an HLD open question. In scope: own-email edit page and PATCH (a3, a5, a6) and the a1 unique index. Out of scope: other profile fields, editing other users, verification, password reset, a4 telemetry (no logger, C-10), a6 banner auto-dismiss; no new ontology permission because the role model is unchanged (C-5, SD-05).",
+      "blast_radius": "feature",
+      "reversibility": "mechanical",
+      "adr_ref": null,
+      "upstream_ref": null,
+      "created_at": "2026-12-08T07:26:00Z",
+      "created_by": "plan-implementation/plan-authoring"
+    },
+    {
+      "decision_id": "D-07",
+      "title": "Call _require_me inside the /me handlers instead of as a FastAPI dependency",
+      "alternatives": [
+        "in-handler-call",
+        "fastapi-dependency-with-app-exception-handler",
+        "custom-api-route-class"
+      ],
+      "chosen": "in-handler-call",
+      "rationale": "ADR-4 says both /me routes depend on _require_me, which turns OperationalError into a 503 {error, message} body. A FastAPI dependency can only end a request by raising HTTPException, which renders {\"detail\": ...}; producing the a3 body from a dependency would need an exception handler, which ADR-4 rules out. The handlers take get_db, call _require_me(request, db) and map OperationalError to the a3 503 body. Route-scoped, 401 body unchanged, no app-wide handler, as ADR-4 intends.",
+      "blast_radius": "feature",
+      "reversibility": "mechanical",
+      "adr_ref": null,
+      "upstream_ref": "a3",
+      "created_at": "2026-12-08T17:13:00Z",
+      "created_by": "implementation/01-implement"
+    }
+  ],
+  "agent_flags": [
+    {
+      "id": "AF-01",
+      "kind": "inconsistency",
+      "task": "T-01",
+      "file": "app/database.py",
+      "line": 54,
+      "summary": "Duplicate check runs after ADD COLUMN (column cannot be queried before it exists); column-without-index DB gets no index.",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Update PLAN T-01 to the implemented order (ADD COLUMN, duplicate check, then index). No code change.",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "PLAN T-01 corrected to the implemented order",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    },
+    {
+      "id": "AF-02",
+      "kind": "inconsistency",
+      "task": "T-04",
+      "file": "app/routers/auth.py",
+      "line": 64,
+      "summary": "_require_me called in-handler, not as a dependency, to emit the a3 503 body without an exception handler (D-07).",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Keep handler-level _require_me and OperationalError mapping (D-07). Update ADR-4 wording to match.",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "PLAN ADR-4 wording corrected (handler-level _require_me, D-07)",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    },
+    {
+      "id": "AF-03",
+      "kind": "inconsistency",
+      "task": "T-06",
+      "file": "app/templates/base.html",
+      "line": 19,
+      "summary": "OOB #nav-email has no target when the nav was rendered without an email; nav updates on next load. Check in TC-31.",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Always render the #nav-email element so the out-of-band swap has a target. Engineer makes this change before commit.",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "base.html always renders #nav-email; empty slot hidden by CSS; two tests updated",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    },
+    {
+      "id": "AF-04",
+      "kind": "inconsistency",
+      "task": null,
+      "file": "pyproject.toml",
+      "line": 14,
+      "summary": "Configured test command fails on unmodified main: No module named 'app' (no pytest pythonpath).",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Fixed in commit ac17efc (pytest pythonpath).",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "pytest pythonpath in commit ac17efc",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    },
+    {
+      "id": "AF-05",
+      "kind": "inconsistency",
+      "task": null,
+      "file": "10jumps/scripts/validate_upstream.py",
+      "line": 26,
+      "summary": "ruff check . lints the untracked harness script (6 errors).",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Excluded in commit ac17efc (ruff extend-exclude for 10jumps/).",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "ruff extend-exclude for 10jumps/ in commit ac17efc",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    },
+    {
+      "id": "AF-06",
+      "kind": "inconsistency",
+      "task": null,
+      "file": ".claude/settings (PostToolUse hook)",
+      "line": null,
+      "summary": "Typecheck hook fails with a shell syntax error on every edit; checks nothing.",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Skip for now. Typecheck hook left unchanged.",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "decision: skip for now, typecheck hook unchanged",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    },
+    {
+      "id": "AF-07",
+      "kind": "inconsistency",
+      "task": null,
+      "file": "10jumps/docs/spec-defects/WP-01.json",
+      "line": 16,
+      "summary": "Spec-defect blocking lists disagree with state.json and PLAN section 6.",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Align spec-defects blocking lists to state.json and PLAN section 6.",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "spec-defects blocking lists aligned to state.json and PLAN section 6",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    },
+    {
+      "id": "AF-08",
+      "kind": "inconsistency",
+      "task": "T-04",
+      "file": "app/routers/auth.py",
+      "line": 127,
+      "summary": "PATCH /api/auth/me does not enforce Content-Type: application/json (a3 normative rule; not in ADR-4).",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Skip for now. Content-Type behaviour left unchanged.",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "decision: skip for now, Content-Type behaviour unchanged",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    },
+    {
+      "id": "AF-09",
+      "kind": "evidence-na",
+      "task": null,
+      "file": "10jumps/docs/config/project-commands.yaml",
+      "line": null,
+      "summary": "typecheck not run: typecheck: is empty.",
+      "status": "reject",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Flag rejected as noise. Typecheck is not required for this project; N/A accepted and issue closed.",
+      "rationale": "Typecheck is not required for this project. N/A is accepted and the issue is closed.",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z"
+    },
+    {
+      "id": "AF-10",
+      "kind": "evidence-na",
+      "task": null,
+      "file": "10jumps/docs/config/project-commands.yaml",
+      "line": null,
+      "summary": "compile not run: build: is empty.",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Keep compile N/A. No build step exists.",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "decision: keep compile N/A (no build step)",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    },
+    {
+      "id": "AF-11",
+      "kind": "evidence-na",
+      "task": null,
+      "file": "10jumps/docs/config/project-commands.yaml",
+      "line": null,
+      "summary": "design_check not run: design_check: not configured.",
+      "status": "accept",
+      "raised_at": "2026-12-08T17:18:00Z",
+      "raised_by": "implementation/01-implement",
+      "decision": "Keep design_check N/A. No frontend framework is configured.",
+      "rationale": "",
+      "decided_by": "shreyas.battula@tenjumps.com",
+      "decided_at": "2026-12-08T17:30:34Z",
+      "resolution": "decision: keep design_check N/A (no frontend framework)",
+      "resolution_recorded_at": "2026-12-08T17:35:02Z"
+    }
+  ],
+  "open_flags": 0,
+  "spec_defects": [
+    {
+      "defect_id": "SD-01",
+      "status": "open",
+      "blocking": [
+        "T-01",
+        "T-03",
+        "T-04"
+      ],
+      "file": "10jumps/docs/spec-defects/WP-01.json"
+    },
+    {
+      "defect_id": "SD-02",
+      "status": "open",
+      "blocking": [
+        "T-01",
+        "T-02"
+      ],
+      "file": "10jumps/docs/spec-defects/WP-01.json"
+    },
+    {
+      "defect_id": "SD-03",
+      "status": "open",
+      "blocking": [
+        "T-04"
+      ],
+      "file": "10jumps/docs/spec-defects/WP-01.json"
+    },
+    {
+      "defect_id": "SD-04",
+      "status": "open",
+      "blocking": [
+        "T-06"
+      ],
+      "file": "10jumps/docs/spec-defects/WP-01.json"
+    },
+    {
+      "defect_id": "SD-05",
+      "status": "open",
+      "blocking": [],
+      "file": "10jumps/docs/spec-defects/WP-01.json"
+    }
+  ],
+  "open_spec_defects": 5,
+  "pending_carry_forward": [
+    {
+      "id": "R-03",
+      "severity": "LOW",
+      "source": "PLAN.md \u00a7 6 Risks accepted",
+      "summary": "a6 banner auto-dismiss after 5 s not implemented (needs client-side script).",
+      "created_at": "2026-12-08T07:26:00Z"
+    },
+    {
+      "id": "R-04",
+      "severity": "LOW",
+      "source": "PLAN.md \u00a7 6 Risks accepted",
+      "summary": "a4 \u00a79 WARN/ERROR telemetry not added; no logging utility exists (C-10).",
+      "created_at": "2026-12-08T07:26:00Z"
+    },
+    {
+      "id": "R-07",
+      "severity": "LOW",
+      "source": "PLAN.md \u00a7 6 Risks accepted",
+      "summary": "No down migration for users.email; rollback is deleting the local SQLite file (a2 \u00a73.3).",
+      "created_at": "2026-12-08T07:26:00Z"
+    },
+    {
+      "id": "R-08",
+      "severity": "LOW",
+      "source": "PLAN.md \u00a7 6 Risks accepted",
+      "summary": "No browser e2e runner; WP-01-TC-31 is manual.",
+      "created_at": "2026-12-08T07:26:00Z"
+    },
+    {
+      "item_id": "WP-01-TC-31",
+      "kind": "test_case",
+      "reason": "Manual TC - Edit-profile form behaves as the wireframe in a real browser; no recorded result",
+      "owner": "project default",
+      "added_at": "2026-12-08T17:46:00Z",
+      "added_by": "validate-feature/05-report (manual TC pending)",
+      "resolved_at": "2026-12-08T17:46:21Z",
+      "evidence": "evidence/manual-tc-31.md"
+    }
+  ],
+  "fixes": [],
+  "activity_log": [
+    {
+      "command": "/10jumps-plan-program",
+      "description": "Work package created from plan-program slicing (Step 0).",
+      "timestamp": "2026-12-08T07:08:40Z",
+      "result": "PASS",
+      "agent": null,
+      "phase_transition": "defined"
+    },
+    {
+      "command": "/10jumps-plan-implementation WP-01",
+      "description": "Phase 1 plan authoring: stacks resolved to [web]; test-cases.json (31 TCs, uncovered none); PLAN.md (6 decisions, 16 files: 3 new / 13 modified, 8 tasks); spec defects SD-01..SD-05 raised with assumptions; contract binding PASS-with-warnings (1 round); plan-validation PASS (1 round).",
+      "timestamp": "2026-12-08T07:26:00Z",
+      "result": "PASS",
+      "agent": "10jumps-impl-planning-agent",
+      "phase_transition": "plan-drafted"
+    },
+    {
+      "command": "/10jumps-plan-implementation",
+      "description": "Plan Approval: approved by user, including SD-01 to SD-05 assumptions.",
+      "timestamp": "2026-12-08T07:20:01Z",
+      "result": "APPROVE",
+      "agent": null,
+      "phase_transition": "plan-approved"
+    },
+    {
+      "command": "/10jumps-implement",
+      "description": "Implementation started on wp/WP-01; 8 tasks initialised from PLAN.md section 5.",
+      "timestamp": "2026-12-08T17:07:45Z",
+      "result": "IN_PROGRESS",
+      "agent": null,
+      "phase_transition": "implementing"
+    },
+    {
+      "command": "/10jumps-implement WP-01",
+      "description": "Step 1: 8/8 tasks done (164 tests pass via python -m pytest; ruff app tests clean). Evidence round 1: runtime PASS; unit_tests and lint FAIL from pre-existing config issues outside the file plan (AF-04, AF-05); typecheck/compile/design_check N/A. Escalated: EVIDENCE-ESCALATION.md.",
+      "timestamp": "2026-12-08T17:18:00Z",
+      "result": "BLOCKED",
+      "agent": "10jumps-implementation-agent",
+      "phase_transition": null
+    },
+    {
+      "command": "/10jumps-implement WP-01 (evidence re-run)",
+      "description": "Evidence round 2 after pyproject.toml config fixes: unit_tests PASS (164 passed, 1 warning), lint PASS (All checks passed!), runtime web PASS (/health 200, / -> /login 200, boot log clean); typecheck/compile/design_check N/A (AF-09, AF-10, AF-11). EVIDENCE-ESCALATION.md superseded. 11 flags still open for triage.",
+      "timestamp": "2026-12-08T17:24:00Z",
+      "result": "READY",
+      "agent": "10jumps-implementation-agent",
+      "phase_transition": "implemented"
+    },
+    {
+      "command": "/10jumps-implement WP-01 (evidence re-run)",
+      "description": "Evidence round 3 after flag-resolution edits: unit_tests PASS (164 passed, 1 warning in 19.67s), lint PASS (All checks passed!), runtime web PASS (/health 200, / 303 -> /login 200, boot log clean; trader_a nav shows nav-email trader_a@example.org); typecheck/compile/design_check N/A (AF-09, AF-10, AF-11).",
+      "timestamp": "2026-12-08T17:35:30Z",
+      "result": "READY",
+      "agent": "10jumps-implementation-agent",
+      "phase_transition": "implemented"
+    },
+    {
+      "command": "/10jumps-validate-feature WP-01",
+      "description": "Validation: stack smoke web PASS; 30/30 automatable TCs PASS, TC-31 manual pending; tasks 8/8 PASS; report 10jumps/docs/work-packages/WP-01/VALIDATION-2026-12-08.md",
+      "timestamp": "2026-12-08T17:46:00Z",
+      "result": "PASS",
+      "agent": "10jumps-validation-agent",
+      "phase_transition": "validated"
+    },
+    {
+      "command": "/10jumps-validate-feature",
+      "description": "Manual TC-31 recorded PASS by user browser check; carry-forward resolved.",
+      "timestamp": "2026-12-08T17:46:17Z",
+      "result": "PASS",
+      "agent": null,
+      "phase_transition": null
+    },
+    {
+      "command": "/10jumps-validate-feature",
+      "description": "Manual TC-31 recorded PASS by user browser check; carry-forward resolved.",
+      "timestamp": "2026-12-08T17:46:21Z",
+      "result": "PASS",
+      "agent": null,
+      "phase_transition": null
+    }
+  ],
+  "last_updated": "2026-12-08T17:48:00Z",
+  "plan_validation_rounds": 1,
+  "gate_decided_by": "shreyas.battula",
+  "gate_decided_at": "2026-12-08T07:20:01Z",
+  "gate_notes": null,
+  "impl_branch": "wp/WP-01",
+  "impl_evidence": {
+    "session_ended_at": "2026-12-08T17:35:30Z",
+    "rounds": 3,
+    "checks": {
+      "typecheck": {
+        "status": "N/A",
+        "source": "project-commands.yaml typecheck:",
+        "command": null,
+        "exit_code": null,
+        "evidence_path": null,
+        "flag_id": "AF-09",
+        "ran_at": null,
+        "reason": "typecheck: is empty (no mypy/pyright configured)"
+      },
+      "unit_tests": {
+        "status": "PASS",
+        "source": "project-commands.yaml test_unit:",
+        "command": "uv run --no-project pytest",
+        "exit_code": 0,
+        "evidence_path": "10jumps/docs/work-packages/WP-01/evidence/unit-tests.log",
+        "flag_id": null,
+        "ran_at": "2026-12-08T17:33:49Z",
+        "summary": "164 passed, 1 warning in 19.67s"
+      },
+      "lint": {
+        "status": "PASS",
+        "source": "project-commands.yaml lint:",
+        "command": "uv run --no-project ruff check .",
+        "exit_code": 0,
+        "evidence_path": "10jumps/docs/work-packages/WP-01/evidence/lint.log",
+        "flag_id": null,
+        "ran_at": "2026-12-08T17:33:49Z",
+        "summary": "All checks passed!"
+      },
+      "runtime": {
+        "status": "PASS",
+        "source": "stack-smoke.md Run:",
+        "command": null,
+        "exit_code": null,
+        "evidence_path": null,
+        "flag_id": null,
+        "ran_at": "2026-12-08T17:34:19Z",
+        "stacks": [
+          {
+            "stack": "web",
+            "status": "PASS",
+            "command": "uv run --no-project uvicorn app.main:app --port 8000",
+            "exit_code": 0,
+            "healthcheck": "GET /health 200; GET / 303 -> /login 200 (login form)",
+            "evidence_path": "10jumps/docs/work-packages/WP-01/evidence/runtime-web.log",
+            "checks_path": "10jumps/docs/work-packages/WP-01/evidence/runtime-web-checks.log",
+            "boot_log_scan": "clean",
+            "nav_check": "POST /login trader_a 303 -> /; GET /login (authenticated) 303 -> / 200; nav contains <span id=\"nav-email\" class=\"email\">trader_a@example.org</span>"
+          }
+        ]
+      },
+      "compile": {
+        "status": "N/A",
+        "source": "project-commands.yaml build:",
+        "command": null,
+        "exit_code": null,
+        "evidence_path": null,
+        "flag_id": "AF-10",
+        "ran_at": null,
+        "reason": "build: is empty (no build step)"
+      },
+      "design_check": {
+        "status": "N/A",
+        "source": "project-commands.yaml design_check:",
+        "command": null,
+        "exit_code": null,
+        "evidence_path": null,
+        "flag_id": "AF-11",
+        "ran_at": null,
+        "reason": "no design_check command configured"
+      }
+    },
+    "diagnostics": [
+      {
+        "command": "uv run --no-project python -m pytest",
+        "exit_code": 0,
+        "evidence_path": "10jumps/docs/work-packages/WP-01/evidence/diag-unit-tests-python-m-pytest.log",
+        "summary": "164 passed, 1 warning"
+      },
+      {
+        "command": "uv run --no-project ruff check app tests",
+        "exit_code": 0,
+        "evidence_path": "10jumps/docs/work-packages/WP-01/evidence/diag-lint-app-tests.log",
+        "summary": "All checks passed!"
+      },
+      {
+        "command": "uv run --no-project pytest (tracked WP-01 changes stashed)",
+        "exit_code": 4,
+        "evidence_path": "10jumps/docs/work-packages/WP-01/evidence/diag-unit-tests-on-main.log",
+        "summary": "same conftest ImportError; failure predates WP-01"
+      }
+    ],
+    "escalation_path": null,
+    "round_1_failures_resolved_by": "pyproject.toml config: [tool.pytest.ini_options] pythonpath = [\".\"]; [tool.ruff] extend-exclude = [\"10jumps\"] (AF-04, AF-05 remain open for triage)",
+    "superseded_escalation_path": "10jumps/docs/work-packages/WP-01/EVIDENCE-ESCALATION.md",
+    "round_history": [
+      {
+        "round": 3,
+        "ran_at": "2026-12-08T17:33:49Z",
+        "trigger": "re-run after flag-resolution edits (base.html, style.css, test_profile.py, PLAN.md, spec-defects)",
+        "results": {
+          "typecheck": "N/A",
+          "unit_tests": "PASS",
+          "lint": "PASS",
+          "runtime": "PASS",
+          "compile": "N/A",
+          "design_check": "N/A"
+        }
+      }
+    ]
+  },
+  "validation_summary": "2026-12-08 P=30/30 automatable in 1 round(s); TC-31 manual pending",
+  "validation_report": "10jumps/docs/work-packages/WP-01/VALIDATION-2026-12-08.md",
+  "review_report": "10jumps/docs/work-packages/WP-01/REVIEW.md"
+}

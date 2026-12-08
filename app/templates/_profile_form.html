@@ -1,0 +1,25 @@
+<section id="profile-panel" class="panel profile-panel">
+  <h1>Edit Profile</h1>
+  {% if status == 'success' %}
+  <div class="banner success" role="status">Your profile has been updated.</div>
+  {% elif status == 'error' %}
+  <div class="banner error" id="profile-error" role="alert">{{ error_message or 'Something went wrong. Please try again.' }}</div>
+  {% endif %}
+  <form class="profile-form" method="post" action="/profile/edit"
+        hx-post="/profile/edit" hx-target="#profile-panel" hx-swap="outerHTML"
+        hx-disabled-elt="find button" novalidate>
+    <label for="username">Username</label>
+    <input type="text" id="username" value="{{ user.username }}" disabled>
+    <label for="role">Role</label>
+    <input type="text" id="role" value="{{ user.role.replace('_', ' ') }}" disabled>
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" value="{{ form_email }}" maxlength="254" autocomplete="email"
+           aria-describedby="email-help{{ ' profile-error' if status == 'error' }}"{{ ' aria-invalid="true"'|safe if status == 'error' }}>
+    <p id="email-help" class="muted">Optional. Used for notifications.</p>
+    <div class="actions">
+      <button type="submit"><span class="idle-label">Save Changes</span><span class="busy-label">Saving…</span></button>
+      <a href="/">Cancel</a>
+    </div>
+  </form>
+</section>
+{% if oob_nav %}<span id="nav-email" class="email" hx-swap-oob="true">{{ user.email or '' }}</span>{% endif %}

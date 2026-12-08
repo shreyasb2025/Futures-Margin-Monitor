@@ -3,7 +3,7 @@
 from datetime import datetime, timedelta
 from decimal import Decimal
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from app.models import Account, Contract, Trade, User
@@ -54,10 +54,11 @@ TRADES = [
 TRADE_START = datetime(2026, 11, 30, 14, 30, 0)
 
 DEMO_PASSWORD = "demo1234"  # local demo use only
+# id, username, role, account_id, email (reserved example.org domain; distinct per user)
 USERS = [
-    (1, "trader_a", "trader", 1),
-    (2, "trader_b", "trader", 2),
-    (3, "risk_mgr", "risk_manager", None),
+    (1, "trader_a", "trader", 1, "trader_a@example.org"),
+    (2, "trader_b", "trader", 2, "trader_b@example.org"),
+    (3, "risk_mgr", "risk_manager", None, "risk_mgr@example.org"),
 ]
 
 
@@ -83,7 +84,7 @@ def reset_database(db: Session) -> None:
     db.flush()
 
     password_hash = hash_password(DEMO_PASSWORD)
-    for user_id, username, role, acct_id in USERS:
+    for user_id, username, role, acct_id, email in USERS:
         db.add(
             User(
                 id=user_id,
@@ -91,6 +92,7 @@ def reset_database(db: Session) -> None:
                 password_hash=password_hash,
                 role=role,
                 account_id=acct_id,
+                email=email,
             )
         )
 
@@ -114,3 +116,18 @@ def seed_if_empty(db: Session) -> bool:
         reset_database(db)
         return True
     return False
+
+
+def backfill_seed_emails(db: Session) -> int:
+    """Give existing seed users their seed email after users.email was just added.
+
+    Only rows whose email is still NULL are touched. Returns the number of rows updated.
+    """
+    updated = 0
+    for _, username, _, _, email in USERS:
+        result = db.execute(
+            update(User).where(User.username == username, User.email.is_(None)).values(email=email)
+        )
+        updated += result.rowcount
+    db.commit()
+    return updated

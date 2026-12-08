@@ -1,0 +1,62 @@
+{
+  "schema_version": "v4",
+  "generated_at": "2026-12-08T07:04:52Z",
+  "fr_to_epics": {
+    "FR-1": [
+      "EPIC-1"
+    ]
+  },
+  "fr_to_stories": {
+    "FR-1": [
+      "EPIC-1/AISDLCDEMO-1"
+    ]
+  },
+  "nfr_to_epics": {},
+  "epic_to_stories": {
+    "EPIC-1": [
+      "EPIC-1/AISDLCDEMO-1"
+    ]
+  },
+  "story_to_ac_count": {
+    "EPIC-1/AISDLCDEMO-1": 8
+  },
+  "artifact_to_requirements": {
+    "a1": [
+      "FR-1"
+    ],
+    "a2": [
+      "FR-1"
+    ],
+    "a3": [
+      "FR-1"
+    ],
+    "a4": [
+      "FR-1"
+    ],
+    "a5": [
+      "FR-1"
+    ],
+    "a6": [
+      "FR-1"
+    ],
+    "a7": [
+      "FR-1"
+    ]
+  },
+  "component_to_artifacts": {
+    "Database": [
+      "a1"
+    ],
+    "Database Migration": [
+      "a2"
+    ],
+    "User API (Backend)": [
+      "a3",
+      "a4"
+    ],
+    "Frontend UI": [
+      "a5",
+      "a6"
+    ]
+  }
+}

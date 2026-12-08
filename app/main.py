@@ -9,7 +9,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.database import SessionLocal, init_db
 from app.routers import accounts, auth, contracts, pages
-from app.seed import seed_if_empty
+from app.seed import backfill_seed_emails, seed_if_empty
 from app.services.auth import LoginRequired
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -17,9 +17,11 @@ BASE_DIR = Path(__file__).resolve().parent
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    init_db()
+    added = init_db()
     with SessionLocal() as db:
         seed_if_empty(db)
+        if added:  # only on the start that upgrades an older database (ADR-1)
+            backfill_seed_emails(db)
     yield
 
 

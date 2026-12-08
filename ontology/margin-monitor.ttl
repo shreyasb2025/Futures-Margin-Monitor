@@ -491,6 +491,13 @@ mm:username
     rdfs:domain mm:User ;
     rdfs:range xsd:string .
 
+mm:email
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "email"@en ;
+    skos:definition "Optional email address of a user (RFC 5321, at most 254 characters). When set it is unique across users; absent means not set. Shown only to its owner and editable only by that user."@en ;
+    rdfs:domain mm:User ;
+    rdfs:range xsd:string .
+
 mm:roleCode
     a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "role code"@en ;

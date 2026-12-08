@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Account, User
 from app.seed import reset_database
-from app.services import portfolio
+from app.services import portfolio, profile
 from app.services.auth import (
     RISK_MANAGER,
     authenticate,
@@ -263,3 +263,43 @@ def reset_page(user: User = Depends(require_page_user), db: Session = Depends(ge
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Risk manager role required")
     reset_database(db)
     return RedirectResponse("/prices", status_code=status.HTTP_303_SEE_OTHER)
+
+
+# ---------- profile ----------
+
+
+def _profile_response(request, db, user, form_email, status_="idle", error_message=None):
+    ctx = _base_ctx(request, db, user)
+    ctx.update(form_email=form_email, status=status_, error_message=error_message, oob_nav=False)
+    if not request.headers.get("HX-Request"):
+        return templates.TemplateResponse(request, "profile.html", ctx)
+    # HTMX swap of #profile-panel; on success also refresh the nav email out of band.
+    ctx["oob_nav"] = status_ == "success"
+    return templates.TemplateResponse(request, "_profile_form.html", ctx)
+
+
+@router.get("/profile/edit", response_class=HTMLResponse)
+def profile_page(
+    request: Request,
+    user: User = Depends(require_page_user),
+    db: Session = Depends(get_db),
+):
+    ctx = _base_ctx(request, db, user)
+    ctx.update(form_email=user.email or "", status="idle", error_message=None, oob_nav=False)
+    return templates.TemplateResponse(request, "profile.html", ctx)
+
+
+@router.post("/profile/edit", response_class=HTMLResponse)
+def profile_submit(
+    request: Request,
+    email: str = Form(""),
+    user: User = Depends(require_page_user),
+    db: Session = Depends(get_db),
+):
+    # An empty field clears the email (a5); anything else goes through the shared validation.
+    value = email if email.strip() else None
+    try:
+        profile.update_email(db, user, value)
+    except (profile.ProfileValidationError, profile.EmailConflictError) as e:
+        return _profile_response(request, db, user, email, "error", e.message)
+    return _profile_response(request, db, user, user.email or "", "success")

@@ -22,6 +22,29 @@ Open http://127.0.0.1:8000 and sign in with one of the demo users (password `dem
 `trader_a`, `trader_b`, `risk_mgr`.
 
 The SQLite database (`margin_monitor.db`) is created and seeded on first start.
+The seed users have the synthetic emails `trader_a@example.org`, `trader_b@example.org` and
+`risk_mgr@example.org`; a reset restores them.
+
+An existing `margin_monitor.db` from an earlier version gains the `users.email` column (and its unique
+index) on the next start, and the seed users get their seed emails. To return to a clean seed instead,
+stop the app and delete the file; it is recreated on the next start.
+
+## API
+
+Profile of the signed-in user (session cookie required, otherwise 401):
+
+- `GET /api/auth/me` returns `id`, `username`, `role`, `account_id` and `email` (a string, or `null` when not set).
+- `PATCH /api/auth/me` with body `{"email": "name@example.org"}` sets the email, or `{"email": null}` clears it.
+  Surrounding whitespace is removed; at most 254 characters. Errors: 400 `EMPTY_BODY` (missing, empty or
+  non-object body), 400 `VALIDATION_ERROR` (unknown fields, or `INVALID_EMAIL` in `details`),
+  409 `EMAIL_CONFLICT` (email used by another user), 503 `SERVICE_UNAVAILABLE` (database unreachable).
+
+The full API is listed at http://127.0.0.1:8000/docs.
+
+## Edit profile
+
+Signed-in users open **Edit Profile** in the nav bar (`/profile/edit`) to change or clear their own email.
+Username and role are shown read-only. The nav bar shows the email next to the username when one is set.
 
 ## Domain ontology
 

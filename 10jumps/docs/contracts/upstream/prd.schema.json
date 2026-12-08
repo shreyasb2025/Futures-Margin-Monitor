@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "upstream/prd",
+  "title": "Upstream PRD artifact",
+  "description": "Shape produced by the requirements phase of the autonomous SDLC. Keys are stable across revisions; IDs (FR-N, NFR-N, EPIC-N, US-N) are the source-of-truth references used throughout the build phase.",
+  "type": "object",
+  "required": ["prd", "epics", "stories"],
+  "additionalProperties": false,
+  "properties": {
+    "template": {
+      "type": "object",
+      "description": "Raw template context captured before PRD generation. Present when the upstream workflow fills a structured template.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "confidence", "is_assumption"],
+        "properties": {
+          "value":         { "type": "string" },
+          "confidence":    { "type": "number", "minimum": 0, "maximum": 1 },
+          "is_assumption": { "type": "boolean" }
+        }
+      }
+    },
+    "prd": {
+      "type": "object",
+      "required": ["problem_statement", "functional_requirements", "non_functional_requirements"],
+      "properties": {
+        "problem_statement": { "type": "string", "minLength": 1 },
+        "functional_requirements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "acceptance_criteria"],
+            "additionalProperties": false,
+            "properties": {
+              "id":                   { "type": "string", "pattern": "^FR-[0-9]+" },
+              "description":          { "type": "string", "minLength": 1 },
+              "acceptance_criteria":  { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "source_field":         { "type": "string" }
+            }
+          }
+        },
+        "non_functional_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "category", "description"],
+            "additionalProperties": false,
+            "properties": {
+              "id":                { "type": "string", "pattern": "^NFR-[0-9]+" },
+              "category":          { "type": "string", "enum": ["security", "compliance", "performance", "reliability", "scalability", "usability", "maintainability", "portability", "other"] },
+              "description":       { "type": "string", "minLength": 1 },
+              "measurable_target": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "epics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "description", "linked_requirements"],
+        "additionalProperties": false,
+        "properties": {
+          "id":                  { "type": "string", "pattern": "^EPIC-[0-9]+" },
+          "title":               { "type": "string", "minLength": 1 },
+          "description":         { "type": "string" },
+          "linked_requirements": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "stories": {
+      "type": "array",
+      "description": "Story IDs are NOT globally unique — they repeat per epic. The compound key (epic_id, id) is unique. Ingest normalizes these to compound_id = '<epic_id>/<id>'.",
+      "items": {
+        "type": "object",
+        "required": ["id", "epic_id", "title", "description", "acceptance_criteria"],
+        "additionalProperties": false,
+        "properties": {
+          "id":                  { "type": "string" },
+          "epic_id":             { "type": "string", "pattern": "^EPIC-[0-9]+" },
+          "title":               { "type": "string", "minLength": 1 },
+          "description":         { "type": "string" },
+          "acceptance_criteria": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "story_points":        { "type": ["integer", "null"], "minimum": 0 }
+        }
+      }
+    }
+  }
+}

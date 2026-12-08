@@ -1,0 +1,8 @@
+{
+  "WP-01": {
+    "title": "Add optional email to users",
+    "status": "defined",
+    "effort": null,
+    "external_deps": false
+  }
+}

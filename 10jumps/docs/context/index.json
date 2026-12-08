@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07T21:21:45+00:00",
+  "enterprise": "TJE",
+  "project": "futures-margin-monitor",
+  "vocabulary_hash": "29c8d8a861957a5c3bb8a270cf35e8db1bb624f5cc3d76363f453b61bb318660",
+  "layer_versions": {
+    "enterprise": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "department": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "component": "1d16cfa7498458432b5166ff857ba86868b204248f8037c42f6c939718f24457"
+  },
+  "items": [
+    {
+      "id": "api-routers",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/api-routers.json",
+      "title": "api-routers",
+      "tags": [
+        "api",
+        "rest"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "app/routers/accounts.py, auth.py, contracts.py/app/routers/accounts.py",
+        "app/routers/accounts.py, auth.py, contracts.py/app/routers/auth.py",
+        "app/routers/accounts.py, auth.py, contracts.py/app/routers/contracts.py"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 64,
+      "hash": "8703245d97e733abcfae09809506457a2f02cbb43d460e1452d5bc1da8e2df00",
+      "updated": "",
+      "heading": null,
+      "component_id": "api-routers",
+      "stack_ref": null,
+      "source_hash": "4f4413da802377c2f1d5c09b0d2ae5eef9004416b90b811ba5a037f91e77e29d"
+    },
+    {
+      "id": "app-core",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/app-core.json",
+      "title": "app-core",
+      "tags": [
+        "app",
+        "session",
+        "health"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "app/main.py, app/database.py/app/main.py",
+        "app/main.py, app/database.py/app/database.py"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 101,
+      "hash": "eb15cdf5f424f43695e0cb865fa6f26ea1ddd617cdf6d8b7e3c3f3179c4df721",
+      "updated": "",
+      "heading": null,
+      "component_id": "app-core",
+      "stack_ref": null,
+      "source_hash": "83b6aef3c828499482b91832ad786ba149026a615a58bbd0767a0e0fd70cc72b"
+    },
+    {
+      "id": "auth-service",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/auth-service.json",
+      "title": "auth-service",
+      "tags": [
+        "auth",
+        "roles",
+        "sessions"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "app/services/auth.py/app/services/auth.py"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 69,
+      "hash": "ec086166b175b4fe9983eb3e16485dbd0b5b9ac282c15337d0887d371885aead",
+      "updated": "",
+      "heading": null,
+      "component_id": "auth-service",
+      "stack_ref": null,
+      "source_hash": "74dc019e2fd80270e1546dc88e0379ddaa1ae61ebdb551aa76780464f77acc86"
+    },
+    {
+      "id": "calculations",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/calculations.json",
+      "title": "calculations",
+      "tags": [
+        "margin",
+        "pnl",
+        "positions",
+        "business-rules"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "app/services/calculations.py/app/services/calculations.py"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 85,
+      "hash": "fb6358b233404bbfb92041535e0197c30a131227c5fc1357a690624132bba3ec",
+      "updated": "",
+      "heading": null,
+      "component_id": "calculations",
+      "stack_ref": null,
+      "source_hash": "cfb1da8d9400e85306d1df36ef107b433248364b179d9e1e566628cc93866ad8"
+    },
+    {
+      "id": "models",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/models.json",
+      "title": "models",
+      "tags": [
+        "data-model",
+        "orm"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "app/models.py, app/schemas.py/app/models.py",
+        "app/models.py, app/schemas.py/app/schemas.py"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 77,
+      "hash": "bb6334f5b78dbd2ec2b297991faabcee4b23a2ac71c9c523cd8f875a63d84b56",
+      "updated": "",
+      "heading": null,
+      "component_id": "models",
+      "stack_ref": null,
+      "source_hash": "01dd09b933cb06a043985eed43c424dede66e3151480e7d7b535e3322d32883d"
+    },
+    {
+      "id": "ontology",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/ontology.json",
+      "title": "ontology",
+      "tags": [
+        "ontology",
+        "domain-glossary"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "ontology/ontology/margin-monitor.ttl",
+        "ontology/ontology/mapping.json"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 87,
+      "hash": "0bc199f4a223a092673f3a65daf8a0a5654340d7cc680b34d256769e89a5c733",
+      "updated": "",
+      "heading": null,
+      "component_id": "ontology",
+      "stack_ref": null,
+      "source_hash": "64ffb6f4887b78b21333fa7c5d1507238c3bf6f656335381b28a1096f6b93635"
+    },
+    {
+      "id": "page-routes",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/page-routes.json",
+      "title": "page-routes",
+      "tags": [
+        "ui",
+        "htmx"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "app/routers/pages.py, app/templates/, app/static/app/routers/pages.py",
+        "app/routers/pages.py, app/templates/, app/static/app/templates/base.html"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 84,
+      "hash": "a20ffddbe301b65b3df77c8653b3967864246298b83ba7936cc529553a4cd10e",
+      "updated": "",
+      "heading": null,
+      "component_id": "page-routes",
+      "stack_ref": null,
+      "source_hash": "9bafaaf58ab087bd204e430af725f3e3fc74eab1ef7c3157c0627afad5d4ccfd"
+    },
+    {
+      "id": "portfolio-service",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/portfolio-service.json",
+      "title": "portfolio-service",
+      "tags": [
+        "portfolio",
+        "trades"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "app/services/portfolio.py/app/services/portfolio.py"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 65,
+      "hash": "95d7dfd91a9252d17a0a631b051b6424d8becd39fa4d63367bb5d681690211cb",
+      "updated": "",
+      "heading": null,
+      "component_id": "portfolio-service",
+      "stack_ref": null,
+      "source_hash": "b5be56eeb13c315409010deeb616e128b316d2a742980eeff128ad7598462141"
+    },
+    {
+      "id": "seed",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/seed.json",
+      "title": "seed",
+      "tags": [
+        "seed-data"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "app/seed.py/app/seed.py"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 57,
+      "hash": "012145ce32e565e549d45cbf8099ed229468063e3ba3df0a46016f547ae3cbc8",
+      "updated": "",
+      "heading": null,
+      "component_id": "seed",
+      "stack_ref": null,
+      "source_hash": "d39aaffcf88cfbc58093359ae25e67b1bfc6d9d29a3ff8b269b80b6204eeca4d"
+    },
+    {
+      "id": "tests",
+      "kind": "component",
+      "layer": "component",
+      "source": "10jumps/docs/context/modules/tests.json",
+      "title": "tests",
+      "tags": [
+        "testing"
+      ],
+      "stages": [],
+      "stacks": [],
+      "paths": [
+        "tests/tests/test_api.py",
+        "tests/tests/test_auth.py",
+        "tests/tests/test_calculations.py",
+        "tests/tests/test_ontology.py"
+      ],
+      "enforce": false,
+      "trust": "authoritative",
+      "overrides": null,
+      "conflicts_with": [],
+      "exception": null,
+      "tokens": 70,
+      "hash": "0e640dc968efc310a3b9c1de7a8784c46cfd71ecee20b13b164e31c3604eab82",
+      "updated": "",
+      "heading": null,
+      "component_id": "tests",
+      "stack_ref": null,
+      "source_hash": "a482e36655feb8515f5574961f55f77e21eba44474119edb2443e776af2ba187"
+    }
+  ]
+}

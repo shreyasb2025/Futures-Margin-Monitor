@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "locked_at": "2026-12-08T07:08:33Z",
+  "high_edges": [],
+  "medium_edges": [],
+  "stories": {
+    "WP-01": {
+      "hash": "52d508fac17e34c0",
+      "edges_out": [],
+      "edges_in": []
+    }
+  }
+}

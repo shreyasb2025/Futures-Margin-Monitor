@@ -1,0 +1,26 @@
+{
+  "schema_version": 4,
+  "work_packages": {
+    "WP-01": {
+      "title": "Add optional email to users",
+      "slice": "vertical",
+      "wave": null,
+      "depends_on": [],
+      "phase": "reviewed",
+      "plan": "complete",
+      "plan_validation": "PASS",
+      "gate": "APPROVE",
+      "impl": "complete",
+      "validation": "passed",
+      "review": "PASS",
+      "security": "pending",
+      "integration": "pending",
+      "open_flags": 0,
+      "open_spec_defects": 5,
+      "last_updated": "2026-12-08T17:48:00Z",
+      "stacks": [
+        "web"
+      ]
+    }
+  }
+}

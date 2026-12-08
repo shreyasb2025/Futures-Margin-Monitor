@@ -1,0 +1,168 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /home/shreyasbattula/10jumps-AISDLC-Harness/projects/Futures-Margin-Monitor/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/shreyasbattula/10jumps-AISDLC-Harness/projects/Futures-Margin-Monitor
+configfile: pyproject.toml
+plugins: anyio-4.16.0, cov-6.0.0
+collecting ... collected 75 items
+
+tests/test_profile.py::test_users_table_gains_nullable_email_and_keeps_existing_columns PASSED [  1%]
+tests/test_profile.py::test_email_has_unique_index PASSED                [  2%]
+tests/test_profile.py::test_ensure_user_email_column_upgrades_old_database_and_is_idempotent PASSED [  4%]
+tests/test_profile.py::test_backfill_only_fills_missing_seed_emails PASSED [  5%]
+tests/test_profile.py::test_seed_users_have_distinct_example_org_emails PASSED [  6%]
+tests/test_profile.py::test_admin_reset_restores_seed_emails PASSED      [  8%]
+tests/test_profile.py::test_ensure_user_email_column_is_noop_on_current_schema PASSED [  9%]
+tests/test_profile.py::test_email_fixtures_have_boundary_lengths PASSED  [ 10%]
+tests/test_profile.py::test_normalize_email_accepts[None-None] PASSED    [ 12%]
+tests/test_profile.py::test_normalize_email_accepts[  new.trader@example.org  -new.trader@example.org] PASSED [ 13%]
+tests/test_profile.py::test_normalize_email_accepts[first.last+tag@sub.example.org-first.last+tag@sub.example.org] PASSED [ 14%]
+tests/test_profile.py::test_normalize_email_accepts[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.org-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.org] PASSED [ 16%]
+tests/test_profile.py::test_normalize_email_accepts[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.org-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.org] PASSED [ 17%]
+tests/test_profile.py::test_normalize_email_rejects[] PASSED             [ 18%]
+tests/test_profile.py::test_normalize_email_rejects[   ] PASSED          [ 20%]
+tests/test_profile.py::test_normalize_email_rejects[not-an-email] PASSED [ 21%]
+tests/test_profile.py::test_normalize_email_rejects[a@] PASSED           [ 22%]
+tests/test_profile.py::test_normalize_email_rejects[@example.org] PASSED [ 24%]
+tests/test_profile.py::test_normalize_email_rejects[a@example] PASSED    [ 25%]
+tests/test_profile.py::test_normalize_email_rejects[a b@example.org] PASSED [ 26%]
+tests/test_profile.py::test_normalize_email_rejects[a@-example.org] PASSED [ 28%]
+tests/test_profile.py::test_normalize_email_rejects[a..b@example.org] PASSED [ 29%]
+tests/test_profile.py::test_normalize_email_rejects["quoted"@example.org] PASSED [ 30%]
+tests/test_profile.py::test_normalize_email_rejects[<a@example.org>] PASSED [ 32%]
+tests/test_profile.py::test_normalize_email_rejects[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.org] PASSED [ 33%]
+tests/test_profile.py::test_normalize_email_rejects[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.org] PASSED [ 34%]
+tests/test_profile.py::test_normalize_email_rejects[42] PASSED           [ 36%]
+tests/test_profile.py::test_normalize_email_rejects[value14] PASSED      [ 37%]
+tests/test_profile.py::test_update_email_sets_and_clears PASSED          [ 38%]
+tests/test_profile.py::test_update_email_conflict_rolls_back PASSED      [ 40%]
+tests/test_profile.py::test_update_email_invalid_changes_nothing PASSED  [ 41%]
+tests/test_profile.py::test_me_keeps_existing_fields PASSED              [ 42%]
+tests/test_profile.py::test_me_without_session_is_401_without_user_data PASSED [ 44%]
+tests/test_profile.py::test_user_without_email_signs_in_and_sees_pages PASSED [ 45%]
+tests/test_profile.py::test_several_users_may_have_null_email PASSED     [ 46%]
+tests/test_profile.py::test_duplicate_email_is_409 PASSED                [ 48%]
+tests/test_profile.py::test_me_matches_user_profile_contract[trader_a] PASSED [ 49%]
+tests/test_profile.py::test_me_matches_user_profile_contract[trader_b] PASSED [ 50%]
+tests/test_profile.py::test_me_matches_user_profile_contract[risk_mgr] PASSED [ 52%]
+tests/test_profile.py::test_me_returns_seeded_email PASSED               [ 53%]
+tests/test_profile.py::test_me_identity_comes_from_session_only PASSED   [ 54%]
+tests/test_profile.py::test_get_me_returns_503_when_database_unreachable PASSED [ 56%]
+tests/test_profile.py::test_patch_me_returns_503_when_database_unreachable PASSED [ 57%]
+tests/test_profile.py::test_patch_me_valid_email_is_trimmed_and_returned PASSED [ 58%]
+tests/test_profile.py::test_patch_me_null_clears_email PASSED            [ 60%]
+tests/test_profile.py::test_patch_me_rejects_malformed_email[not-an-email] PASSED [ 61%]
+tests/test_profile.py::test_patch_me_rejects_malformed_email[a@] PASSED  [ 62%]
+tests/test_profile.py::test_patch_me_rejects_malformed_email[@example.org] PASSED [ 64%]
+tests/test_profile.py::test_patch_me_rejects_malformed_email[a b@example.org] PASSED [ 65%]
+tests/test_profile.py::test_patch_me_rejects_malformed_email[] PASSED    [ 66%]
+tests/test_profile.py::test_patch_me_rejects_malformed_email[42] PASSED  [ 68%]
+tests/test_profile.py::test_patch_me_length_boundary PASSED              [ 69%]
+tests/test_profile.py::test_patch_me_rejects_empty_or_non_object_body[no-body] PASSED [ 70%]
+tests/test_profile.py::test_patch_me_rejects_empty_or_non_object_body[empty-object] PASSED [ 72%]
+tests/test_profile.py::test_patch_me_rejects_empty_or_non_object_body[array] PASSED [ 73%]
+tests/test_profile.py::test_patch_me_rejects_empty_or_non_object_body[malformed] PASSED [ 74%]
+tests/test_profile.py::test_patch_me_rejects_unknown_fields[extra0] PASSED [ 76%]
+tests/test_profile.py::test_patch_me_rejects_unknown_fields[extra1] PASSED [ 77%]
+tests/test_profile.py::test_patch_me_without_session_is_401 PASSED       [ 78%]
+tests/test_profile.py::test_each_role_edits_only_own_email_and_role_rules_hold PASSED [ 80%]
+tests/test_profile.py::test_nav_still_shows_username_and_role[/] PASSED  [ 81%]
+tests/test_profile.py::test_nav_still_shows_username_and_role[/trades] PASSED [ 82%]
+tests/test_profile.py::test_nav_still_shows_username_and_role[/prices] PASSED [ 84%]
+tests/test_profile.py::test_nav_shows_email_after_username[/] PASSED     [ 85%]
+tests/test_profile.py::test_nav_shows_email_after_username[/trades] PASSED [ 86%]
+tests/test_profile.py::test_nav_shows_email_after_username[/prices] PASSED [ 88%]
+tests/test_profile.py::test_nav_omits_email_when_not_set PASSED          [ 89%]
+tests/test_profile.py::test_nav_links_to_edit_profile PASSED             [ 90%]
+tests/test_profile.py::test_edit_profile_page_shows_current_email_and_read_only_identity PASSED [ 92%]
+tests/test_profile.py::test_edit_profile_requires_session PASSED         [ 93%]
+tests/test_profile.py::test_edit_profile_saves_valid_email_and_refreshes_nav PASSED [ 94%]
+tests/test_profile.py::test_edit_profile_without_htmx_returns_full_page PASSED [ 96%]
+tests/test_profile.py::test_edit_profile_invalid_email_shows_error_and_changes_nothing PASSED [ 97%]
+tests/test_profile.py::test_edit_profile_duplicate_email_shows_error PASSED [ 98%]
+tests/test_profile.py::test_edit_profile_empty_email_clears_it PASSED    [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/starlette/testclient.py:40
+  /home/shreyasbattula/10jumps-AISDLC-Harness/projects/Futures-Margin-Monitor/.venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_profile.py::test_users_table_gains_nullable_email_and_keeps_existing_columns
+PASSED tests/test_profile.py::test_email_has_unique_index
+PASSED tests/test_profile.py::test_ensure_user_email_column_upgrades_old_database_and_is_idempotent
+PASSED tests/test_profile.py::test_backfill_only_fills_missing_seed_emails
+PASSED tests/test_profile.py::test_seed_users_have_distinct_example_org_emails
+PASSED tests/test_profile.py::test_admin_reset_restores_seed_emails
+PASSED tests/test_profile.py::test_ensure_user_email_column_is_noop_on_current_schema
+PASSED tests/test_profile.py::test_email_fixtures_have_boundary_lengths
+PASSED tests/test_profile.py::test_normalize_email_accepts[None-None]
+PASSED tests/test_profile.py::test_normalize_email_accepts[  new.trader@example.org  -new.trader@example.org]
+PASSED tests/test_profile.py::test_normalize_email_accepts[first.last+tag@sub.example.org-first.last+tag@sub.example.org]
+PASSED tests/test_profile.py::test_normalize_email_accepts[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.org-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.org]
+PASSED tests/test_profile.py::test_normalize_email_accepts[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.org-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.org]
+PASSED tests/test_profile.py::test_normalize_email_rejects[]
+PASSED tests/test_profile.py::test_normalize_email_rejects[   ]
+PASSED tests/test_profile.py::test_normalize_email_rejects[not-an-email]
+PASSED tests/test_profile.py::test_normalize_email_rejects[a@]
+PASSED tests/test_profile.py::test_normalize_email_rejects[@example.org]
+PASSED tests/test_profile.py::test_normalize_email_rejects[a@example]
+PASSED tests/test_profile.py::test_normalize_email_rejects[a b@example.org]
+PASSED tests/test_profile.py::test_normalize_email_rejects[a@-example.org]
+PASSED tests/test_profile.py::test_normalize_email_rejects[a..b@example.org]
+PASSED tests/test_profile.py::test_normalize_email_rejects["quoted"@example.org]
+PASSED tests/test_profile.py::test_normalize_email_rejects[<a@example.org>]
+PASSED tests/test_profile.py::test_normalize_email_rejects[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.org]
+PASSED tests/test_profile.py::test_normalize_email_rejects[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.org]
+PASSED tests/test_profile.py::test_normalize_email_rejects[42]
+PASSED tests/test_profile.py::test_normalize_email_rejects[value14]
+PASSED tests/test_profile.py::test_update_email_sets_and_clears
+PASSED tests/test_profile.py::test_update_email_conflict_rolls_back
+PASSED tests/test_profile.py::test_update_email_invalid_changes_nothing
+PASSED tests/test_profile.py::test_me_keeps_existing_fields
+PASSED tests/test_profile.py::test_me_without_session_is_401_without_user_data
+PASSED tests/test_profile.py::test_user_without_email_signs_in_and_sees_pages
+PASSED tests/test_profile.py::test_several_users_may_have_null_email
+PASSED tests/test_profile.py::test_duplicate_email_is_409
+PASSED tests/test_profile.py::test_me_matches_user_profile_contract[trader_a]
+PASSED tests/test_profile.py::test_me_matches_user_profile_contract[trader_b]
+PASSED tests/test_profile.py::test_me_matches_user_profile_contract[risk_mgr]
+PASSED tests/test_profile.py::test_me_returns_seeded_email
+PASSED tests/test_profile.py::test_me_identity_comes_from_session_only
+PASSED tests/test_profile.py::test_get_me_returns_503_when_database_unreachable
+PASSED tests/test_profile.py::test_patch_me_returns_503_when_database_unreachable
+PASSED tests/test_profile.py::test_patch_me_valid_email_is_trimmed_and_returned
+PASSED tests/test_profile.py::test_patch_me_null_clears_email
+PASSED tests/test_profile.py::test_patch_me_rejects_malformed_email[not-an-email]
+PASSED tests/test_profile.py::test_patch_me_rejects_malformed_email[a@]
+PASSED tests/test_profile.py::test_patch_me_rejects_malformed_email[@example.org]
+PASSED tests/test_profile.py::test_patch_me_rejects_malformed_email[a b@example.org]
+PASSED tests/test_profile.py::test_patch_me_rejects_malformed_email[]
+PASSED tests/test_profile.py::test_patch_me_rejects_malformed_email[42]
+PASSED tests/test_profile.py::test_patch_me_length_boundary
+PASSED tests/test_profile.py::test_patch_me_rejects_empty_or_non_object_body[no-body]
+PASSED tests/test_profile.py::test_patch_me_rejects_empty_or_non_object_body[empty-object]
+PASSED tests/test_profile.py::test_patch_me_rejects_empty_or_non_object_body[array]
+PASSED tests/test_profile.py::test_patch_me_rejects_empty_or_non_object_body[malformed]
+PASSED tests/test_profile.py::test_patch_me_rejects_unknown_fields[extra0]
+PASSED tests/test_profile.py::test_patch_me_rejects_unknown_fields[extra1]
+PASSED tests/test_profile.py::test_patch_me_without_session_is_401
+PASSED tests/test_profile.py::test_each_role_edits_only_own_email_and_role_rules_hold
+PASSED tests/test_profile.py::test_nav_still_shows_username_and_role[/]
+PASSED tests/test_profile.py::test_nav_still_shows_username_and_role[/trades]
+PASSED tests/test_profile.py::test_nav_still_shows_username_and_role[/prices]
+PASSED tests/test_profile.py::test_nav_shows_email_after_username[/]
+PASSED tests/test_profile.py::test_nav_shows_email_after_username[/trades]
+PASSED tests/test_profile.py::test_nav_shows_email_after_username[/prices]
+PASSED tests/test_profile.py::test_nav_omits_email_when_not_set
+PASSED tests/test_profile.py::test_nav_links_to_edit_profile
+PASSED tests/test_profile.py::test_edit_profile_page_shows_current_email_and_read_only_identity
+PASSED tests/test_profile.py::test_edit_profile_requires_session
+PASSED tests/test_profile.py::test_edit_profile_saves_valid_email_and_refreshes_nav
+PASSED tests/test_profile.py::test_edit_profile_without_htmx_returns_full_page
+PASSED tests/test_profile.py::test_edit_profile_invalid_email_shows_error_and_changes_nothing
+PASSED tests/test_profile.py::test_edit_profile_duplicate_email_shows_error
+PASSED tests/test_profile.py::test_edit_profile_empty_email_clears_it
+======================== 75 passed, 1 warning in 10.32s ========================

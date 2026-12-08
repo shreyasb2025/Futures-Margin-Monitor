@@ -1,0 +1,629 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-07T00:00:00Z",
+  "source_commit": "7fb51520f0e07c288ed683628624997c009abaac",
+  "mode": "brownfield",
+  "scanned_paths": [
+    "app/",
+    "tests/",
+    "ontology/",
+    "pyproject.toml",
+    "requirements.txt",
+    ".github/workflows/ci.yml",
+    "README.md"
+  ],
+  "organization": "TJE",
+  "department": "Trading",
+  "project": {
+    "name": "futures-margin-monitor",
+    "type": "web (inferred: product)",
+    "parent_projects": [],
+    "shared_dependencies": []
+  },
+  "documentation_sources": [
+    {
+      "path": "README.md",
+      "type": "markdown",
+      "category": "general",
+      "title": "Futures Position & Margin Monitor",
+      "summary": "Demo web app showing positions, trades, P&L and margin; all data synthetic."
+    },
+    {
+      "path": "ontology/README.md",
+      "type": "markdown",
+      "category": "architecture",
+      "title": "Domain ontology"
+    },
+    {
+      "path": "ontology/margin-monitor.ttl",
+      "type": "other",
+      "category": "architecture",
+      "title": "Margin monitor ontology"
+    },
+    {
+      "path": "ontology/mapping.json",
+      "type": "json",
+      "category": "architecture",
+      "title": "Ontology-to-code mapping"
+    }
+  ],
+  "product_manager_view": {
+    "capabilities": [
+      {
+        "id": "CAP-1",
+        "name": "Authentication and sessions",
+        "implemented_in": [
+          "auth-service",
+          "api-routers",
+          "page-routes"
+        ],
+        "user_flows": [
+          "login",
+          "logout",
+          "whoami"
+        ],
+        "evidence": "app/routers/auth.py; app/routers/pages.py /login"
+      },
+      {
+        "id": "CAP-2",
+        "name": "Account summary dashboard (equity, margin, excess margin, utilization, P&L)",
+        "implemented_in": [
+          "calculations",
+          "portfolio-service",
+          "page-routes"
+        ],
+        "user_flows": [
+          "view dashboard",
+          "auto-refresh every 10s",
+          "risk manager switches account"
+        ],
+        "evidence": "app/routers/pages.py:122; app/services/calculations.py summarize_account"
+      },
+      {
+        "id": "CAP-3",
+        "name": "Position tracking derived from trades (average-cost)",
+        "implemented_in": [
+          "calculations"
+        ],
+        "user_flows": [
+          "view positions"
+        ],
+        "evidence": "GET /api/accounts/{id}/positions; PositionState.apply"
+      },
+      {
+        "id": "CAP-4",
+        "name": "Trade entry and history with symbol filter",
+        "implemented_in": [
+          "portfolio-service",
+          "api-routers",
+          "page-routes"
+        ],
+        "user_flows": [
+          "add trade",
+          "list/filter trades"
+        ],
+        "evidence": "app/routers/accounts.py:77; pages.py POST /trades"
+      },
+      {
+        "id": "CAP-5",
+        "name": "Contract price management (manual last price)",
+        "implemented_in": [
+          "portfolio-service",
+          "api-routers",
+          "page-routes"
+        ],
+        "user_flows": [
+          "view prices",
+          "risk manager edits price"
+        ],
+        "evidence": "POST /api/contracts/{symbol}/price; pages.py /prices"
+      },
+      {
+        "id": "CAP-6",
+        "name": "Demo data reset",
+        "implemented_in": [
+          "seed",
+          "api-routers",
+          "page-routes"
+        ],
+        "user_flows": [
+          "reset to seed state"
+        ],
+        "evidence": "POST /api/admin/reset; POST /admin/reset"
+      },
+      {
+        "id": "CAP-7",
+        "name": "Domain ontology with code mapping and consistency tests",
+        "implemented_in": [
+          "ontology",
+          "tests"
+        ],
+        "user_flows": [],
+        "evidence": "tests/test_ontology.py"
+      }
+    ],
+    "users": [
+      {
+        "persona": "trader",
+        "access": "views and trades only own account (trader_a, trader_b)"
+      },
+      {
+        "persona": "risk_manager",
+        "access": "views all accounts, edits prices, resets data; cannot trade (risk_mgr)"
+      }
+    ],
+    "business_rules": [
+      "Position = net of trades per account/symbol, never stored; average-cost matching; adding blends average entry price",
+      "Reducing a position realizes P&L = (exit-entry) x closed qty x multiplier, sign flipped for shorts",
+      "Flipping through zero: remainder opens new position at the fill price; flat position resets average entry to 0",
+      "Unrealized P&L = (last - avg entry) x net qty x multiplier",
+      "Margin required = abs(net qty) x contract initial margin",
+      "Equity = cash balance + realized + unrealized P&L; excess margin = equity - margin required (negative = deficit)",
+      "Margin utilization % = margin required / equity x 100; null when equity <= 0",
+      "Money rounded to cents ROUND_HALF_UP; Decimal throughout",
+      "Trade validation: symbol must be known contract, side BUY/SELL, quantity positive whole number, price finite and > 0 (also DB CHECK constraints)",
+      "Trades are append-only via the app (no edit/delete endpoints)",
+      "Only a trader may trade, and only own account; viewing: own account, or any account for risk_manager",
+      "Only risk_manager may set contract prices or reset the database",
+      "Maintenance margin seeded as 90% of initial margin (stored, not used in any calculation)"
+    ]
+  },
+  "architect_view": {
+    "module_map": {
+      "app-core": {
+        "path": "app/main.py, app/database.py",
+        "purpose": "FastAPI app factory, lifespan (init_db + seed_if_empty), session middleware, LoginRequired handler (HX-Redirect for HTMX), /health, SQLAlchemy engine/session (DATABASE_URL env, default SQLite file; StaticPool for in-memory)",
+        "loc": 93,
+        "language": "Python",
+        "framework": "FastAPI, SQLAlchemy 2.0",
+        "dependencies": [
+          "api-routers",
+          "page-routes",
+          "seed",
+          "auth-service"
+        ],
+        "key_files": [
+          "app/main.py",
+          "app/database.py"
+        ]
+      },
+      "models": {
+        "path": "app/models.py, app/schemas.py",
+        "purpose": "ORM models (Account, Contract, Trade, User) with ontology-tagged docstrings and CHECK constraints; Pydantic request/response schemas",
+        "loc": 151,
+        "language": "Python",
+        "framework": "SQLAlchemy, Pydantic v2",
+        "dependencies": [
+          "app-core"
+        ],
+        "key_files": [
+          "app/models.py",
+          "app/schemas.py"
+        ]
+      },
+      "calculations": {
+        "path": "app/services/calculations.py",
+        "purpose": "Pure Decimal business rules: average-cost position matching, realized/unrealized P&L, margin required, equity, excess margin, utilization",
+        "loc": 235,
+        "language": "Python",
+        "framework": null,
+        "dependencies": [],
+        "key_files": [
+          "app/services/calculations.py"
+        ]
+      },
+      "portfolio-service": {
+        "path": "app/services/portfolio.py",
+        "purpose": "DB access, trade input validation, add_trade, set_price, account summary assembly",
+        "loc": 124,
+        "language": "Python",
+        "framework": "SQLAlchemy",
+        "dependencies": [
+          "models",
+          "calculations"
+        ],
+        "key_files": [
+          "app/services/portfolio.py"
+        ]
+      },
+      "auth-service": {
+        "path": "app/services/auth.py",
+        "purpose": "bcrypt hashing (passlib), cookie-session login, role checks, API (401/403) and page (redirect) dependencies",
+        "loc": 100,
+        "language": "Python",
+        "framework": "passlib, Starlette sessions",
+        "dependencies": [
+          "models"
+        ],
+        "key_files": [
+          "app/services/auth.py"
+        ]
+      },
+      "api-routers": {
+        "path": "app/routers/accounts.py, auth.py, contracts.py",
+        "purpose": "JSON REST API under /api",
+        "loc": 149,
+        "language": "Python",
+        "framework": "FastAPI",
+        "dependencies": [
+          "portfolio-service",
+          "auth-service",
+          "seed"
+        ],
+        "key_files": [
+          "app/routers/accounts.py",
+          "app/routers/auth.py",
+          "app/routers/contracts.py"
+        ]
+      },
+      "page-routes": {
+        "path": "app/routers/pages.py, app/templates/, app/static/",
+        "purpose": "Server-rendered Jinja2 UI with HTMX (dashboard auto-refresh every 10s, trade entry, price editing, login); hidden from OpenAPI",
+        "loc": 265,
+        "language": "Python/Jinja2",
+        "framework": "FastAPI, Jinja2, HTMX 2.0.4 (CDN)",
+        "dependencies": [
+          "portfolio-service",
+          "auth-service",
+          "seed"
+        ],
+        "key_files": [
+          "app/routers/pages.py",
+          "app/templates/base.html"
+        ]
+      },
+      "seed": {
+        "path": "app/seed.py",
+        "purpose": "Synthetic seed data: 5 contracts, 2 accounts, 3 users, 20 trades; reset_database wipes and reloads",
+        "loc": 116,
+        "language": "Python",
+        "framework": "SQLAlchemy",
+        "dependencies": [
+          "models",
+          "auth-service"
+        ],
+        "key_files": [
+          "app/seed.py"
+        ]
+      },
+      "ontology": {
+        "path": "ontology/",
+        "purpose": "Domain ontology (Turtle, ~543 lines) and mapping.json tying terms to tables/columns/API fields/endpoints/UI labels; validated by tests/test_ontology.py (rdflib)",
+        "loc": null,
+        "language": "Turtle/JSON",
+        "framework": "rdflib",
+        "dependencies": [],
+        "key_files": [
+          "ontology/margin-monitor.ttl",
+          "ontology/mapping.json"
+        ]
+      },
+      "tests": {
+        "path": "tests/",
+        "purpose": "pytest suite (~70 tests): API, auth/roles, calculations, ontology consistency",
+        "loc": 617,
+        "language": "Python",
+        "framework": "pytest, httpx TestClient",
+        "dependencies": [
+          "all"
+        ],
+        "key_files": [
+          "tests/test_api.py",
+          "tests/test_auth.py",
+          "tests/test_calculations.py",
+          "tests/test_ontology.py"
+        ]
+      }
+    },
+    "interfaces": [
+      {
+        "type": "REST",
+        "base_path": "/api",
+        "contract": "FastAPI auto OpenAPI (/docs); no static spec",
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/api/auth/login",
+            "auth": "public",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "POST",
+            "path": "/api/auth/logout",
+            "auth": "none",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "auth": "any user",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "GET",
+            "path": "/api/accounts/{id}/summary",
+            "auth": "view account",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "GET",
+            "path": "/api/accounts/{id}/positions",
+            "auth": "view account",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "GET",
+            "path": "/api/accounts/{id}/trades?symbol=",
+            "auth": "view account",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "POST",
+            "path": "/api/accounts/{id}/trades",
+            "auth": "trader on own account",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "GET",
+            "path": "/api/contracts",
+            "auth": "any user",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "POST",
+            "path": "/api/contracts/{symbol}/price",
+            "auth": "risk_manager",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "POST",
+            "path": "/api/admin/reset",
+            "auth": "risk_manager",
+            "status": "stable (inferred)"
+          },
+          {
+            "method": "GET",
+            "path": "/health",
+            "auth": "public",
+            "status": "stable (inferred)"
+          }
+        ]
+      },
+      {
+        "type": "HTML/HTMX",
+        "base_path": "/",
+        "note": "hidden from OpenAPI",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/login"
+          },
+          {
+            "method": "POST",
+            "path": "/login"
+          },
+          {
+            "method": "POST",
+            "path": "/logout"
+          },
+          {
+            "method": "GET",
+            "path": "/"
+          },
+          {
+            "method": "GET",
+            "path": "/partials/dashboard"
+          },
+          {
+            "method": "GET",
+            "path": "/trades"
+          },
+          {
+            "method": "GET",
+            "path": "/partials/trades"
+          },
+          {
+            "method": "POST",
+            "path": "/trades"
+          },
+          {
+            "method": "GET",
+            "path": "/prices"
+          },
+          {
+            "method": "POST",
+            "path": "/prices/{symbol}"
+          },
+          {
+            "method": "POST",
+            "path": "/admin/reset"
+          }
+        ]
+      }
+    ],
+    "tech_stack": {
+      "language": "Python >=3.11",
+      "frameworks": [
+        "FastAPI 0.115.6",
+        "Starlette SessionMiddleware",
+        "Jinja2 3.1.5",
+        "HTMX 2.0.4 (unpkg CDN)"
+      ],
+      "orm": "SQLAlchemy 2.0.36",
+      "validation": "Pydantic 2.10.4",
+      "database": "SQLite (default ./margin_monitor.db; DATABASE_URL override)",
+      "server": "uvicorn 0.34.0",
+      "auth": "passlib+bcrypt 4.0.1, itsdangerous cookie sessions",
+      "testing": "pytest 8.3.4, pytest-cov, httpx",
+      "lint": "ruff 0.8.4 (E,F,I,B,UP; line 110)",
+      "ontology": "rdflib 7.1.1",
+      "package_manager": "uv + requirements.txt"
+    },
+    "data_model": {
+      "Account": {
+        "storage": "accounts",
+        "fields": [
+          "id",
+          "name",
+          "cash_balance NUMERIC(18,2)"
+        ],
+        "defined_in": "app/models.py"
+      },
+      "Contract": {
+        "storage": "contracts",
+        "fields": [
+          "symbol PK",
+          "name",
+          "multiplier",
+          "tick_size",
+          "initial_margin",
+          "maintenance_margin",
+          "last_price"
+        ],
+        "defined_in": "app/models.py"
+      },
+      "Trade": {
+        "storage": "trades",
+        "fields": [
+          "id",
+          "account_id FK idx",
+          "symbol FK",
+          "side CHECK BUY/SELL",
+          "quantity CHECK>0",
+          "price CHECK>0",
+          "executed_at"
+        ],
+        "defined_in": "app/models.py"
+      },
+      "User": {
+        "storage": "users",
+        "fields": [
+          "id",
+          "username unique",
+          "password_hash",
+          "role (trader|risk_manager)",
+          "account_id nullable FK"
+        ],
+        "defined_in": "app/models.py"
+      },
+      "Position": {
+        "storage": "derived, not stored",
+        "fields": [
+          "net_quantity",
+          "average_entry_price"
+        ]
+      }
+    },
+    "code_health": {
+      "bugs": 0,
+      "cves": [],
+      "tech_debt_score": 0,
+      "todos": 0,
+      "notes": [
+        "No TODO/FIXME in app/tests",
+        "CVE scan not run (pip-audit not executed)",
+        "No migrations; schema via create_all",
+        "List endpoints are unpaginated (performance baseline gap)",
+        "No audit trail for writes (ENT-ENG-4 gap, inferred); no tenant isolation beyond account_id checks",
+        "Possible: seed cache hash_password lru_cache; HTMX loaded from CDN without SRI"
+      ]
+    }
+  },
+  "conventions": {
+    "code_style": "ruff, line length 110, py311",
+    "testing": "pytest in tests/, TestClient with in-memory SQLite",
+    "ci": "GitHub Actions: uv install, ruff check, pytest --cov",
+    "ontology": "Models and calculation docstrings cite mm: terms; mapping.json kept consistent by tests",
+    "layering": "routers -> services -> models; pure calculations separate from DB",
+    "money": "Decimal everywhere"
+  },
+  "constraints": [
+    {
+      "id": "C-1",
+      "type": "security",
+      "description": "SESSION_SECRET falls back to a dev-only default in app/main.py; must be set via environment for any non-local use",
+      "severity": "P0",
+      "scope": "session cookies"
+    },
+    {
+      "id": "C-2",
+      "type": "security",
+      "description": "Session cookie https_only=False; enable HTTPS-only outside local use",
+      "severity": "P1",
+      "scope": "session cookie"
+    },
+    {
+      "id": "C-3",
+      "type": "security",
+      "description": "Demo users share a single documented demo password; local use only",
+      "severity": "P1",
+      "scope": "seed.py"
+    },
+    {
+      "id": "C-4",
+      "type": "data",
+      "description": "All data synthetic; not real exchange values",
+      "severity": "P1"
+    },
+    {
+      "id": "C-5",
+      "type": "authorization",
+      "description": "Role rules: trader own account only; risk_manager view-all, price edit, reset, no trading",
+      "severity": "P0",
+      "scope": "API and pages"
+    },
+    {
+      "id": "C-6",
+      "type": "correctness",
+      "description": "Monetary values use Decimal, rounded half-up to cents; calculations stay pure",
+      "severity": "P0",
+      "scope": "calculations.py"
+    },
+    {
+      "id": "C-7",
+      "type": "data",
+      "description": "Positions derived from trades, never stored",
+      "severity": "P0",
+      "scope": "data model"
+    },
+    {
+      "id": "C-8",
+      "type": "technology",
+      "description": "Python >=3.11; SQLite default store; DATABASE_URL override",
+      "severity": "P1"
+    },
+    {
+      "id": "C-9",
+      "type": "governance",
+      "description": "ENT-GOV-1 expects Unity Catalog row/column security; not applicable to this SQLite app (inferred mismatch)",
+      "severity": "P2"
+    },
+    {
+      "id": "C-10",
+      "type": "governance",
+      "description": "ENT-ENG-3/ENT-ENG-4: no telemetry or write audit trail exists (gap, inferred)",
+      "severity": "P2"
+    },
+    {
+      "id": "C-11",
+      "type": "interface",
+      "description": "Ontology mapping.json must stay consistent with code (enforced by tests/test_ontology.py)",
+      "severity": "P1",
+      "scope": "ontology"
+    },
+    {
+      "id": "C-12",
+      "type": "operations",
+      "description": "HTMX loaded from unpkg CDN; UI needs internet",
+      "severity": "P2",
+      "scope": "templates/base.html"
+    }
+  ],
+  "tier2_filters": {},
+  "index_metadata": {
+    "tier2_filters_count": 0,
+    "tier3_module_files": 10,
+    "total_capabilities": 7,
+    "total_constraints": 12
+  }
+}

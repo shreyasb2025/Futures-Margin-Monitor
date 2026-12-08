@@ -1,0 +1,18 @@
+{
+  "id": "seed",
+  "path": "app/seed.py",
+  "purpose": "Synthetic seed data: 5 contracts, 2 accounts, 3 users, 20 trades; reset_database wipes and reloads",
+  "loc": 116,
+  "language": "Python",
+  "framework": "SQLAlchemy",
+  "dependencies": [
+    "models",
+    "auth-service"
+  ],
+  "key_files": [
+    "app/seed.py"
+  ],
+  "tags": [
+    "seed-data"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "models",
+  "path": "app/models.py, app/schemas.py",
+  "purpose": "ORM models (Account, Contract, Trade, User) with ontology-tagged docstrings and CHECK constraints; Pydantic request/response schemas",
+  "loc": 151,
+  "language": "Python",
+  "framework": "SQLAlchemy, Pydantic v2",
+  "dependencies": [
+    "app-core"
+  ],
+  "key_files": [
+    "app/models.py",
+    "app/schemas.py"
+  ],
+  "tags": [
+    "data-model",
+    "orm"
+  ]
+}

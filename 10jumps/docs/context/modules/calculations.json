@@ -1,0 +1,18 @@
+{
+  "id": "calculations",
+  "path": "app/services/calculations.py",
+  "purpose": "Pure Decimal business rules: average-cost position matching, realized/unrealized P&L, margin required, equity, excess margin, utilization",
+  "loc": 235,
+  "language": "Python",
+  "framework": null,
+  "dependencies": [],
+  "key_files": [
+    "app/services/calculations.py"
+  ],
+  "tags": [
+    "margin",
+    "pnl",
+    "positions",
+    "business-rules"
+  ]
+}

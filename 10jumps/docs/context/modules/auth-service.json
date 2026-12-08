@@ -1,0 +1,19 @@
+{
+  "id": "auth-service",
+  "path": "app/services/auth.py",
+  "purpose": "bcrypt hashing (passlib), cookie-session login, role checks, API (401/403) and page (redirect) dependencies",
+  "loc": 100,
+  "language": "Python",
+  "framework": "passlib, Starlette sessions",
+  "dependencies": [
+    "models"
+  ],
+  "key_files": [
+    "app/services/auth.py"
+  ],
+  "tags": [
+    "auth",
+    "roles",
+    "sessions"
+  ]
+}

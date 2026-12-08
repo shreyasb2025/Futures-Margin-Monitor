@@ -1,0 +1,113 @@
+{
+  "wp_id": "WP-01",
+  "next_id": 6,
+  "defects": [
+    {
+      "defect_id": "SD-01",
+      "raised_at": "2026-12-08T07:20:00Z",
+      "raised_by": "plan-implementation/plan-authoring (10jumps-impl-planning-agent)",
+      "category": "contradiction",
+      "upstream_refs": [
+        "a1",
+        "a2"
+      ],
+      "question": "Should users.email carry a database UNIQUE constraint (a1 ADR-001: yes, VARCHAR(254), 409 on conflict) or not (a2 §2 and §7: no unique constraint initially, VARCHAR(255))?",
+      "context": "a1 (Email Uniqueness Constraint ADR, Accepted) decides UNIQUE with NULLs allowed; a2 (Users Table Schema Migration Design) column spec table says 'Uniqueness: No unique constraint (initial)' and its design-decisions table repeats it. Column length differs: a1 254, a2 255; a3 caps values at 254.",
+      "blocking": [
+        "T-01",
+        "T-03",
+        "T-04"
+      ],
+      "assumption": "Follow a1: users.email is String(255) nullable (a2 column type) with unique index uq_users_email (multiple NULLs allowed on SQLite); values longer than 254 characters are rejected by validation (a3); a duplicate non-null email returns 409.",
+      "status": "open",
+      "answer": null,
+      "answered_at": null,
+      "applied_at": null
+    },
+    {
+      "defect_id": "SD-02",
+      "raised_at": "2026-12-08T07:20:00Z",
+      "raised_by": "plan-implementation/plan-authoring (10jumps-impl-planning-agent)",
+      "category": "infeasible",
+      "upstream_refs": [
+        "a2",
+        "hld:Technology Choices",
+        "hld:Assumptions"
+      ],
+      "question": "The design assumes an existing versioned migration tool with up/down scripts; the project has none (schema is created by SQLAlchemy Base.metadata.create_all in app/database.py). Which mechanism should add the email column to existing databases?",
+      "context": "HLD Technology Choices: 'TBD: Migration tool — whichever versioned migration tool the project already uses'. HLD Assumptions: 'The project already has a versioned migration mechanism'. a2 §3 requires versioned, reversible migrations. app/database.py init_db only calls create_all, which never alters an existing table.",
+      "blocking": [
+        "T-01",
+        "T-02"
+      ],
+      "assumption": "No migration tool is introduced. init_db gains an idempotent additive step: when users.email is missing it checks for duplicate non-null emails, runs ALTER TABLE users ADD COLUMN email VARCHAR(255), creates uq_users_email, and the seed module back-fills the seed users' emails by username. There is no down script; rollback for this local synthetic-data demo is deleting margin_monitor.db (recreated and reseeded on start).",
+      "status": "open",
+      "answer": null,
+      "answered_at": null,
+      "applied_at": null
+    },
+    {
+      "defect_id": "SD-03",
+      "raised_at": "2026-12-08T07:20:00Z",
+      "raised_by": "plan-implementation/plan-authoring (10jumps-impl-planning-agent)",
+      "category": "contradiction",
+      "upstream_refs": [
+        "a3",
+        "a4",
+        "a5",
+        "a7",
+        "a1"
+      ],
+      "question": "Which error contract governs /api/auth/me? a3: invalid email 400 VALIDATION_ERROR/INVALID_EMAIL envelope, unknown body fields rejected, 401 {error: UNAUTHENTICATED}, 503 SERVICE_UNAVAILABLE. a4: 400 {error: 'Invalid email format'}, unknown fields ignored, 404 when user missing, 401 from unchanged existing middleware. a7 and a5: 422 for invalid email, 500 on DB error. a1: 409 on duplicate, which a3 does not declare.",
+      "context": "Four approved artifacts give incompatible status codes and bodies for the same endpoint. The existing app's 401 body is FastAPI's {\"detail\": \"Not authenticated\"} from app/services/auth.py require_api_user, which a4 §6/§8 says stays unchanged.",
+      "blocking": [
+        "T-04"
+      ],
+      "assumption": "a3 governs PATCH request validation and 400/503 bodies (unknown fields -> 400 VALIDATION_ERROR with details []); 401 keeps the existing app body {\"detail\": \"Not authenticated\"} because a4 keeps the auth middleware unchanged; a duplicate email returns 409 {\"error\": \"EMAIL_CONFLICT\", \"message\": ...} per a1; a session whose user row no longer exists stays 401 (existing behaviour) rather than a4's 404.",
+      "status": "open",
+      "answer": null,
+      "answered_at": null,
+      "applied_at": null
+    },
+    {
+      "defect_id": "SD-04",
+      "raised_at": "2026-12-08T07:20:00Z",
+      "raised_by": "plan-implementation/plan-authoring (10jumps-impl-planning-agent)",
+      "category": "ambiguity",
+      "upstream_refs": [
+        "a3",
+        "a5",
+        "a6",
+        "a7"
+      ],
+      "question": "a5 assumes a client-side SPA with an auth store that calls PATCH /api/auth/me from the edit-profile page; this app is server-rendered Jinja2 + HTMX with form posts to page routes. May the edit-profile page submit to a page route POST /profile/edit (not declared in a3) that shares validation and persistence with PATCH /api/auth/me? Also, a7 names the route /edit-profile while a5 and a6 name it /profile/edit.",
+      "context": "a5 §2 says 'follow whatever the repo already uses'; existing pages (trades, prices) post HTMX forms to page routes in app/routers/pages.py that delegate to the same service functions as the JSON API.",
+      "blocking": [
+        "T-06"
+      ],
+      "assumption": "Edit-profile page lives at GET /profile/edit (a5/a6 path); the form hx-posts to POST /profile/edit, which calls the same app/services/profile.py function as PATCH /api/auth/me and returns the form partial plus an out-of-band nav-email swap. An empty form value clears the email (a5 §5.7).",
+      "status": "open",
+      "answer": null,
+      "answered_at": null,
+      "applied_at": null
+    },
+    {
+      "defect_id": "SD-05",
+      "raised_at": "2026-12-08T07:20:00Z",
+      "raised_by": "plan-implementation/plan-authoring (10jumps-impl-planning-agent)",
+      "category": "ambiguity",
+      "upstream_refs": [
+        "FR-1",
+        "EPIC-1/AISDLCDEMO-1"
+      ],
+      "question": "FR-1 acceptance criteria 1-3 describe current state rather than new behaviour, AC 8 is the bare phrase 'Edit-profile page', AC 7 names no seed emails, and the story description is raw Jira {noformat} markup. What exactly must AC 1-3, 7 and 8 verify?",
+      "context": "FR-1 and story EPIC-1/AISDLCDEMO-1 carry the same 8 ACs. a2 §4 example seed emails (admin/user1/user2@example.com) do not match this project's seed users (trader_a, trader_b, risk_mgr).",
+      "blocking": [],
+      "assumption": "AC 1-3 are verified as regression baselines (existing columns, /api/auth/me fields and nav username/role are preserved). AC 7 uses trader_a@example.org, trader_b@example.org and risk_mgr@example.org (reserved example domain, C-4). AC 8 means the a5/a6 page: the signed-in user views and updates only their own email. The story description text is not used.",
+      "status": "open",
+      "answer": null,
+      "answered_at": null,
+      "applied_at": null
+    }
+  ]
+}

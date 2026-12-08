@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "upstream/design_handoff",
+  "title": "Upstream design handoff artifact",
+  "description": "Shape produced by the design phase of the autonomous SDLC. Contains the HLD (markdown + diagram), an artifact manifest of all planned design artifacts, actual content for approved artifacts, and requirement traceability links.",
+  "type": "object",
+  "required": [
+    "hld_content",
+    "artifact_manifest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "requirements_ref": {
+      "type": "string",
+      "description": "Stringified copy of the upstream PRD JSON. Ingest parses this string and merges the result with the PRD source artifact — whichever is newer wins."
+    },
+    "hld_content": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Full High-Level Design as markdown. Sections typically include System Overview, Goals, Non-Goals, Components, Technology Choices, Deployment Topology, Data Flows, Security and Compliance, Assumptions, and Open Questions."
+    },
+    "hld_diagram": {
+      "type": "string",
+      "description": "Mermaid graph definition for the system architecture."
+    },
+    "artifact_manifest": {
+      "type": "array",
+      "minItems": 1,
+      "description": "All design artifacts planned by the design phase, including ones not yet produced ('skipped').",
+      "items": {
+        "type": "object",
+        "required": [
+          "artifact_id",
+          "title",
+          "artifact_type",
+          "required_skills",
+          "rationale",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "pattern": "^a[0-9]+"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_type": {
+            "type": "string",
+            "enum": [
+              "schema",
+              "adr",
+              "api_spec",
+              "component_design",
+              "security_model",
+              "deployment_diagram",
+              "sequence_diagram",
+              "data_flow_diagram",
+              "ui_wireframe",
+              "other"
+            ]
+          },
+          "component_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "required_skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "skipped",
+              "in_progress",
+              "rejected"
+            ]
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "description": "Keyed by artifact_id. Only artifacts with status 'approved' are guaranteed to have entries here.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "content",
+          "format"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "sql",
+              "markdown",
+              "json",
+              "yaml",
+              "text",
+              "mermaid"
+            ]
+          },
+          "metadata": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "traceability": {
+      "type": "array",
+      "description": "Maps each approved artifact to the requirement IDs it satisfies.",
+      "items": {
+        "type": "object",
+        "required": [
+          "artifact_id",
+          "requirement_ids"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "type": "string"
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "External or cross-artifact dependencies declared by the design phase.",
+      "items": {
+        "type": "object"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "description": "Unresolved questions from the design phase. Each becomes a candidate spec defect during ingest.",
+      "items": {
+        "type": "object"
+      }
+    },
+    "context_version": {
+      "type": "string",
+      "description": "Hash identifying the context pack version the design was produced against. Optional."
+    }
+  }
+}

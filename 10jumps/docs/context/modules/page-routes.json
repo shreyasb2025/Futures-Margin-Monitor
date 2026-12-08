@@ -1,0 +1,21 @@
+{
+  "id": "page-routes",
+  "path": "app/routers/pages.py, app/templates/, app/static/",
+  "purpose": "Server-rendered Jinja2 UI with HTMX (dashboard auto-refresh every 10s, trade entry, price editing, login); hidden from OpenAPI",
+  "loc": 265,
+  "language": "Python/Jinja2",
+  "framework": "FastAPI, Jinja2, HTMX 2.0.4 (CDN)",
+  "dependencies": [
+    "portfolio-service",
+    "auth-service",
+    "seed"
+  ],
+  "key_files": [
+    "app/routers/pages.py",
+    "app/templates/base.html"
+  ],
+  "tags": [
+    "ui",
+    "htmx"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "tests",
+  "path": "tests/",
+  "purpose": "pytest suite (~70 tests): API, auth/roles, calculations, ontology consistency",
+  "loc": 617,
+  "language": "Python",
+  "framework": "pytest, httpx TestClient",
+  "dependencies": [
+    "all"
+  ],
+  "key_files": [
+    "tests/test_api.py",
+    "tests/test_auth.py",
+    "tests/test_calculations.py",
+    "tests/test_ontology.py"
+  ],
+  "tags": [
+    "testing"
+  ]
+}

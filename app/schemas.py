@@ -17,6 +17,19 @@ class UserOut(BaseModel):
     username: str
     role: str
     account_id: int | None
+    email: str | None = None
+
+
+class ProfileUpdateIn(BaseModel):
+    """PATCH /api/auth/me body. Documents the contract; the handler validates the raw body (a3)."""
+
+    model_config = ConfigDict(extra="forbid", json_schema_extra={"minProperties": 1})
+
+    email: str | None = Field(
+        default=None,
+        max_length=254,
+        description="New email address (RFC 5321, max 254 characters, trimmed); null clears it.",
+    )
 
 
 class TradeIn(BaseModel):

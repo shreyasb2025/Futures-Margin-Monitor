@@ -206,6 +206,12 @@
       "api_fields": ["UserOut.username", "LoginRequest.username"],
       "ui_label": "Username"
     },
+    "email": {
+      "column": "users.email",
+      "api_fields": ["UserOut.email", "ProfileUpdateIn.email"],
+      "endpoints": ["GET /api/auth/me", "PATCH /api/auth/me"],
+      "ui_label": "Email Address"
+    },
     "hasRole": {
       "column": "users.role",
       "api_fields": ["UserOut.role"]
